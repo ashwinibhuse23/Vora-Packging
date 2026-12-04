@@ -34,7 +34,6 @@ export default function BottleScrollSection() {
 
   const sectionRef = useRef(null)
   const canvasRef = useRef(null)
-  const progressBarRef = useRef(null)
 
   useEffect(() => {
     const section = sectionRef.current
@@ -132,10 +131,6 @@ export default function BottleScrollSection() {
               drawFrame(targetFrame)
             }
 
-            if (progressBarRef.current) {
-              gsap.set(progressBarRef.current, { scaleX: self.progress })
-            }
-
             const nextStage =
               self.progress >= stages[2].threshold
                 ? 2
@@ -160,7 +155,7 @@ export default function BottleScrollSection() {
     <section
       ref={sectionRef}
       id="bottle-sequence"
-      className="relative h-[108vh] w-full overflow-hidden border-t border-brand-grey-border/70 bg-brand-white"
+      className="relative h-[95vh] w-full overflow-hidden border-t border-brand-grey-border/70 bg-brand-white"
     >
       {/* Full-Screen Frame Canvas */}
       <canvas
@@ -189,32 +184,6 @@ export default function BottleScrollSection() {
               {activeStage.subtitle}
             </p>
           </div>
-
-          <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-brand-white/90 uppercase">
-            <span>Scroll to animate</span>
-            <svg
-              className="h-4 w-4 animate-bounce"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={2.2}
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M19 9l-7 7-7-7"
-              />
-            </svg>
-          </div>
-        </div>
-
-        {/* Scroll Progress Bar */}
-        <div className="mt-4 h-1 w-full overflow-hidden rounded-full bg-brand-white/30">
-          <div
-            ref={progressBarRef}
-            className="h-full w-full origin-left scale-x-0 bg-brand-red"
-          />
         </div>
       </div>
     </section>

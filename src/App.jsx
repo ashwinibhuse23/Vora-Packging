@@ -9,6 +9,8 @@ import AboutSection from './components/AboutSection'
 import ProductsSection from './components/ProductsSection'
 import BottleScrollSection from './components/BottleScrollSection'
 import GlobalTrustSection from './components/GlobalTrustSection'
+import CertificationSection from './components/CertificationSection'
+import AttainmentsSection from './components/AttainmentsSection'
 import Footer from './components/Footer'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -47,6 +49,8 @@ function App() {
         <ProductsSection />
         <BottleScrollSection />
         <GlobalTrustSection />
+        <CertificationSection />
+        <AttainmentsSection />
       </main>
       <Footer />
     </div>

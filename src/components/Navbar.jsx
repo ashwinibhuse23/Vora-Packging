@@ -4,10 +4,12 @@ import RandomLetterSwap from './RandomLetterSwap'
 
 const navLinks = [
   { label: 'Home', href: '#home', hasDropdown: false },
+   { label: 'About Us', href: '#about', hasDropdown: true },
+    { label: 'Industries', href: '#industries', hasDropdown: true },
   { label: 'Products', href: '#products', hasDropdown: true },
   { label: 'Solutions', href: '#solutions', hasDropdown: true },
-  { label: 'Industries', href: '#industries', hasDropdown: true },
-  { label: 'About Us', href: '#about', hasDropdown: true },
+ 
+ 
   { label: 'Contact', href: '#contact', hasDropdown: false },
 ]
 
