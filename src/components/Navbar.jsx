@@ -4,19 +4,27 @@ import RandomLetterSwap from './RandomLetterSwap'
 
 const navLinks = [
   { label: 'Home', href: '#home', hasDropdown: false },
-   { label: 'About Us', href: '#about', hasDropdown: true },
-    { label: 'Industries', href: '#industries', hasDropdown: true },
+  { label: 'About Us', href: '#about-us', hasDropdown: true },
+  { label: 'Industries', href: '#industries', hasDropdown: true },
   { label: 'Products', href: '#products', hasDropdown: true },
   { label: 'Solutions', href: '#solutions', hasDropdown: true },
- 
- 
   { label: 'Contact', href: '#contact', hasDropdown: false },
 ]
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [activeLink, setActiveLink] = useState('#home')
+  const [activeLink, setActiveLink] = useState(
+    () => window.location.hash || '#home',
+  )
   const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setActiveLink(window.location.hash || '#home')
+    }
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
 
   const headerRef = useRef(null)
   const logoRef = useRef(null)

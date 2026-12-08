@@ -93,7 +93,7 @@ export default function AboutSection() {
         <div className="hidden lg:col-span-2 lg:block" />
 
         {/* Center Heading */}
-        <div className="lg:col-span-5 lg:-translate-y-24 lg:pl-40">
+        <div className="lg:col-span-5 lg:-translate-y-24 lg:pl-41">
           <h2 className="text-4xl font-extrabold tracking-tight text-brand-white uppercase sm:text-5xl lg:whitespace-nowrap lg:text-[2.55rem] lg:leading-[1.12]">
             <span className="block overflow-hidden">
               <span ref={line1Ref} className="inline-block">
@@ -114,7 +114,7 @@ export default function AboutSection() {
         {/* Right Description + About Us CTA */}
         <div
           ref={rightColRef}
-          className="lg:col-span-5 lg:border-l lg:border-brand-white/20 lg:pl-8"
+          className="lg:col-span-5 lg:border-l lg:border -brand-white/20 lg:pl-8"
         >
           <p className="text-sm leading-relaxed text-brand-grey-light/90 sm:text-base">
             At Vora Packaging Pvt. Ltd., an{' '}

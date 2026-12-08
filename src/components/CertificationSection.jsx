@@ -67,7 +67,7 @@ export default function CertificationSection() {
     <section
       ref={sectionRef}
       id="certifications"
-      className="relative isolate flex min-h-[340px] items-center overflow-hidden border-t border-brand-grey-border/70 bg-brand-white py-12 sm:min-h-[380px] sm:py-14 lg:min-h-[420px] lg:py-16"
+      className="relative isolate mt-8 flex min-h-[340px] items-center overflow-hidden border-t border-brand-grey-border/70 bg-brand-white py-12 sm:mt-10 sm:min-h-[380px] sm:py-14 lg:mt-12 lg:min-h-[420px] lg:py-16"
     >
       {/* Full-Bleed Background Image */}
       <img

@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import SectionTag from './SectionTag'
+import ArrowFillButton from './ArrowFillButton'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -9,509 +10,257 @@ const products = [
   {
     id: 'induction-heat-seal-liners',
     title: 'Induction Heat Seal Liners',
-    titleDark: 'Induction Heat',
-    titleRed: 'Seal Liners',
+    titleLight: 'Induction Heat',
+    titleBold: 'Seal Liners',
     subtitle: 'Hermetic Induction Series',
+    description:
+      'Precision-engineered induction foil liners delivering airtight, tamper-evident sealing for pharmaceutical, food, beverage, and agrochemical containers.',
     image: '/home/Cobalt Bottle and Silver Heat Seal Liners.png',
     features: [
-      {
-        text: 'Easy peelable and weldable seals.',
-        icon: 'layers',
-      },
-      {
-        text: 'Two-piece and one-piece configured seals with EPE.',
-        icon: 'shield',
-      },
-      {
-        text: 'Two-piece and one-piece configured seals with paperboard backing.',
-        icon: 'capsule',
-      },
+      'Tamper-evident & hermetic seal against moisture, oxygen, and contamination',
+      'Available in 1-piece & 2-piece (foam, pulp, or cardboard backed) constructions',
+      'Compatible with HDPE, PET, PP, PVC, and Glass containers',
     ],
   },
   {
     id: 'non-induction-seal-liners',
     title: 'Non-Induction Seal Liners',
-    titleDark: 'Non-Induction',
-    titleRed: 'Seal Liners',
-    subtitle: 'Pressure & Torque Series',
+    titleLight: 'Non-Induction',
+    titleBold: 'Seal Liners',
+    subtitle: 'Pressure & Torque Activated',
+    description:
+      'Reliable pressure-sensitive and torque-activated liners requiring no induction sealing machinery—ideal for dry foods, nutraceuticals, and personal care.',
     image: '/home/Non-Induction Seal Liner Demonstration.png',
     features: [
-      {
-        text: 'Pressure-sensitive and torque-activated seals requiring no induction equipment.',
-        icon: 'layers',
-      },
-      {
-        text: 'Clean tamper-evident adhesion for glass, PET, and HDPE containers.',
-        icon: 'shield',
-      },
-      {
-        text: 'Ideal for dry powders, granules, capsules, and nutraceuticals.',
-        icon: 'capsule',
-      },
+      'Pressure-sensitive & torque-activated liners requiring no induction equipment',
+      'Vented, EPE foam, and peelable variants for clean resealing',
+      'Ideal for dry foods, pharmaceuticals, cosmetics, and agrochemical jars',
     ],
   },
   {
     id: 'laminated-liners',
     title: 'Laminated Liners',
-    titleDark: 'Laminated',
-    titleRed: 'Liners',
-    subtitle: 'Multi-Layer Barrier Series',
+    titleLight: 'Laminated',
+    titleBold: 'Liners',
+    subtitle: 'Multi-Layer Barrier Structures',
+    description:
+      'Custom multi-layer foil, polymer, and paper laminates engineered for superior chemical resistance, aroma retention, and high-speed capping performance.',
     image: '/home/Foil Liners and Sealed Glass Jar.png',
     features: [
-      {
-        text: 'Multi-layer barrier foils engineered for moisture, oxygen, and aroma protection.',
-        icon: 'layers',
-      },
-      {
-        text: 'Custom-printed brand seals with high-clarity metallic finishes.',
-        icon: 'shield',
-      },
-      {
-        text: 'Compatible with food, edible oils, agrochemicals, and personal care jars.',
-        icon: 'capsule',
-      },
+      'Multi-layer aluminium foil, polymer & paper structures for barrier protection',
+      'Chemical-resistant & aroma-retaining grades for oils and fragrances',
+      'Custom-slit widths, thicknesses & brand-printed finishes for high-speed lines',
     ],
   },
 ]
 
-function FeatureIcon({ type }) {
-  if (type === 'shield') {
-    return (
-      <svg
-        className="h-6 w-6"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={1.9}
-        aria-hidden="true"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M12 3l7 3v5c0 5-3.5 9.2-7 10.5C8.5 20.2 5 16 5 11V6l7-3z"
-        />
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M9.5 12.2l1.8 1.8 3.4-3.6"
-        />
-      </svg>
-    )
-  }
-
-  if (type === 'capsule') {
-    return (
-      <svg
-        className="h-6 w-6"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={1.9}
-        aria-hidden="true"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M10.5 6.5l7 7a3.536 3.536 0 01-5 5l-7-7a3.536 3.536 0 015-5z"
-        />
-        <path strokeLinecap="round" strokeLinejoin="round" d="M8.5 11.5l4-4" />
-      </svg>
-    )
-  }
-
+function VoraMark({ className = 'h-7 w-7' }) {
   return (
     <svg
-      className="h-6 w-6"
+      viewBox="0 0 36 36"
       fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      strokeWidth={1.9}
       aria-hidden="true"
+      className={className}
     >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M12 3l8 4.5-8 4.5-8-4.5L12 3z"
+      <circle
+        cx="18"
+        cy="18"
+        r="15.5"
+        stroke="currentColor"
+        strokeWidth="2.2"
       />
       <path
+        d="M11.5 13.5L18 24.5L24.5 13.5"
+        stroke="currentColor"
+        strokeWidth="2.6"
         strokeLinecap="round"
         strokeLinejoin="round"
-        d="M4 12l8 4.5 8-4.5"
-      />
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M4 16.5l8 4.5 8-4.5"
       />
     </svg>
   )
 }
 
-const AUTO_INTERVAL_MS = 4000
-
 export default function ProductsSection() {
-  const [activeIndex, setActiveIndex] = useState(0)
-  const [isPaused, setIsPaused] = useState(false)
-
+  const [activeIndex, setActiveIndex] = useState(1)
   const sectionRef = useRef(null)
-  const bgRef = useRef(null)
-  const tagRef = useRef(null)
-  const headingRef = useRef(null)
-  const deckWrapperRef = useRef(null)
-  const prevBtnRef = useRef(null)
-  const nextBtnRef = useRef(null)
-  const stageRef = useRef(null)
-  const cardRef = useRef(null)
-  const dirRef = useRef(1)
-  const swipeStartRef = useRef(null)
 
-  const n = products.length
-  const activeProduct = products[activeIndex]
-
-  const go = useCallback(
-    (nextIndex) => {
-      const normalized = ((nextIndex % n) + n) % n
-      if (normalized === activeIndex) return
-
-      let dir = normalized > activeIndex ? 1 : -1
-      if (activeIndex === n - 1 && normalized === 0 && n > 2) dir = 1
-      if (activeIndex === 0 && normalized === n - 1 && n > 2) dir = -1
-      dirRef.current = dir
-      setActiveIndex(normalized)
-    },
-    [activeIndex, n],
-  )
-
-  // Slow aesthetic GSAP ScrollTrigger entrance for the section
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!sectionRef.current) return
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        defaults: { ease: 'power3.out' },
+      gsap.from('[data-products-animate]', {
+        y: 24,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.14,
+        ease: 'power3.out',
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'top 80%',
+          start: 'top 82%',
           once: true,
         },
       })
-
-      if (bgRef.current) {
-        tl.fromTo(
-          bgRef.current,
-          { scale: 1.07 },
-          { scale: 1, duration: 2.6, ease: 'power2.out' },
-          0,
-        )
-      }
-
-      tl.fromTo(
-        tagRef.current,
-        { y: -18, opacity: 0 },
-        { y: 0, opacity: 1, duration: 1.2 },
-        0.15,
-      ).fromTo(
-        headingRef.current,
-        { y: 26, scale: 1.04, opacity: 0 },
-        { y: 0, scale: 1, opacity: 1, duration: 1.5 },
-        '-=0.85',
-      )
-
-      if (deckWrapperRef.current) {
-        tl.fromTo(
-          deckWrapperRef.current,
-          { y: 50, scale: 0.94, rotateX: 8, opacity: 0 },
-          {
-            y: 0,
-            scale: 1,
-            rotateX: 0,
-            opacity: 1,
-            duration: 1.6,
-            transformPerspective: 1100,
-          },
-          '-=1.0',
-        )
-
-        tl.fromTo(
-          deckWrapperRef.current.querySelectorAll('[data-feature-row]'),
-          { x: 24, opacity: 0 },
-          {
-            x: 0,
-            opacity: 1,
-            duration: 1.0,
-            stagger: 0.16,
-            ease: 'power2.out',
-          },
-          '-=1.1',
-        )
-      }
-
-      tl.fromTo(
-        prevBtnRef.current,
-        { x: -24, opacity: 0 },
-        { x: 0, opacity: 1, duration: 1.2, ease: 'power2.out' },
-        '-=1.1',
-      ).fromTo(
-        nextBtnRef.current,
-        { x: 24, opacity: 0 },
-        { x: 0, opacity: 1, duration: 1.2, ease: 'power2.out' },
-        '<',
-      )
     }, sectionRef)
 
     return () => ctx.revert()
   }, [])
 
-  // Auto-cycling timer
-  useEffect(() => {
-    if (isPaused) return
-    const timer = window.setInterval(() => {
-      go(activeIndex + 1)
-    }, AUTO_INTERVAL_MS)
-    return () => window.clearInterval(timer)
-  }, [activeIndex, isPaused, go])
-
-  // Horizontal slide + subtle 3D entrance whenever active card changes
-  useEffect(() => {
-    if (!cardRef.current) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-    const dir = dirRef.current
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        cardRef.current,
-        {
-          x: dir > 0 ? 110 : -110,
-          opacity: 0,
-          scale: 0.96,
-          rotateY: dir > 0 ? 10 : -10,
-        },
-        {
-          x: 0,
-          opacity: 1,
-          scale: 1,
-          rotateY: 0,
-          duration: 0.72,
-          ease: 'power3.out',
-          transformPerspective: 1000,
-        },
-      )
-    }, stageRef)
-
-    return () => ctx.revert()
-  }, [activeIndex])
-
-  // 3D pointer tilt on the active card
-  const handlePointerMove = (e) => {
-    if (!cardRef.current) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const rect = cardRef.current.getBoundingClientRect()
-    const px = ((e.clientX - rect.left) / rect.width) * 2 - 1
-    const py = ((e.clientY - rect.top) / rect.height) * 2 - 1
-
-    gsap.to(cardRef.current, {
-      rotateY: px * 7,
-      rotateX: -py * 5,
-      duration: 0.5,
-      ease: 'power2.out',
-      transformPerspective: 1000,
-    })
-  }
-
-  const handlePointerLeave = () => {
-    if (!cardRef.current) return
-    gsap.to(cardRef.current, {
-      rotateY: 0,
-      rotateX: 0,
-      duration: 0.7,
-      ease: 'power3.out',
-    })
-  }
-
-  const handlePointerDown = (e) => {
-    swipeStartRef.current = { x: e.clientX, y: e.clientY }
-  }
-
-  const handlePointerUp = (e) => {
-    const start = swipeStartRef.current
-    swipeStartRef.current = null
-    if (!start) return
-    const dx = e.clientX - start.x
-    const dy = e.clientY - start.y
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-      go(activeIndex + (dx < 0 ? 1 : -1))
-    }
-  }
-
-  const handleKeyDown = (e) => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-      e.preventDefault()
-      go(activeIndex + 1)
-    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-      e.preventDefault()
-      go(activeIndex - 1)
-    }
-  }
-
   return (
     <section
       ref={sectionRef}
       id="products"
-      onKeyDown={handleKeyDown}
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      className="relative isolate overflow-hidden bg-brand-white py-10 sm:py-14"
+      className="relative isolate overflow-hidden border-t border-brand-grey-border/70 bg-brand-grey-light/70 pt-6 pb-6 sm:pt-8 sm:pb-7 lg:pt-8 lg:pb-8"
     >
-      {/* Section Background Image */}
-      <img
-        ref={bgRef}
-        src="/home/productback.png"
-        alt=""
+      {/* Dynamic Subtle Background Image That Changes on Hover */}
+      <div
         aria-hidden="true"
-        className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
-      />
+        className="pointer-events-none absolute inset-0 -z-20 overflow-hidden"
+      >
+        {products.map((product, idx) => (
+          <img
+            key={product.id}
+            src={product.image}
+            alt=""
+            className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ease-out ${
+              activeIndex === idx ? 'opacity-[0.07]' : 'opacity-0'
+            }`}
+          />
+        ))}
+        <div className="absolute inset-0 bg-gradient-to-b from-brand-grey-light/95 via-brand-grey-light/80 to-brand-grey-light/95" />
+      </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Heading */}
-        <div className="mx-auto max-w-2xl text-center">
-          <div ref={tagRef} className="inline-block">
+      {/* Section Header */}
+      <div
+        data-products-animate
+        className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
+      >
+        <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
+          <div>
             <SectionTag>Our Products</SectionTag>
+            <h2 className="mt-2.5 text-3xl font-extrabold tracking-tight text-brand-grey-dark uppercase sm:text-4xl">
+              Engineered <span className="text-brand-red">Sealing Liners</span>
+            </h2>
           </div>
-          <h2
-            ref={headingRef}
-            className="mt-3 text-3xl font-extrabold tracking-tight text-brand-grey-dark uppercase sm:text-4xl"
-          >
-            Engineered <span className="text-brand-red">Sealing Liners</span>
-          </h2>
+          <p className="max-w-md text-sm leading-relaxed text-brand-grey">
+            Hover or select any product category to preview its sealing
+            performance, construction, and applications.
+          </p>
         </div>
+      </div>
 
-        {/* Main Deck Stage with Side Navigation */}
-        <div
-          ref={stageRef}
-          className="relative mt-8 flex items-center justify-center gap-4 sm:mt-10"
-        >
-          {/* Previous Button */}
-          <button
-            ref={prevBtnRef}
-            type="button"
-            onClick={() => go(activeIndex - 1)}
-            aria-label="Previous product"
-            className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-brand-grey-border bg-brand-white text-brand-grey-dark shadow-md transition hover:border-brand-red hover:text-brand-red focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red sm:inline-flex cursor-pointer"
-          >
-            <svg
-              className="h-5 w-5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={2.2}
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M15 19l-7-7 7-7"
-              />
-            </svg>
-          </button>
-
-          {/* 3D Tilt Product Card */}
-          <div ref={deckWrapperRef} className="w-full max-w-5xl">
-            <div
-              ref={cardRef}
-              onPointerMove={handlePointerMove}
-              onPointerLeave={handlePointerLeave}
-              onPointerDown={handlePointerDown}
-              onPointerUp={handlePointerUp}
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`${activeProduct.title}, ${activeIndex + 1} of ${n}`}
-              className="relative isolate grid transform-gpu cursor-grab items-stretch overflow-hidden rounded-3xl border border-brand-grey-border/80 bg-brand-white shadow-xl select-none active:cursor-grabbing lg:grid-cols-12"
-            >
-              {/* Card Background Image */}
-              <img
-                src="/home/cardback.png"
-                alt=""
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-center"
-              />
-
-              {/* Left Column: Product Image */}
-              <div className="relative flex items-center justify-center overflow-hidden p-6 lg:col-span-5 lg:p-8">
+      {/* Full-Width Split-Panel Showcase (Matches Reference Design) */}
+      <div data-products-animate className="mt-7 w-full sm:mt-9">
+        <div className="mx-auto flex w-full max-w-[1600px] flex-col border-y border-brand-grey-border/70 lg:h-[430px] lg:flex-row">
+          {products.map((product, idx) => {
+            const isActive = activeIndex === idx
+            return (
+              <div
+                key={product.id}
+                onMouseEnter={() => setActiveIndex(idx)}
+                onClick={() => setActiveIndex(idx)}
+                onFocus={() => setActiveIndex(idx)}
+                tabIndex={0}
+                role="button"
+                aria-expanded={isActive}
+                aria-label={`${product.title} — ${product.subtitle}`}
+                className={`group/panel relative flex cursor-pointer flex-col justify-end overflow-hidden border-b border-brand-grey-border/70 transition-[flex-grow,min-height,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-red lg:border-r lg:border-b-0 lg:last:border-r-0 ${
+                  isActive
+                    ? 'min-h-[340px] bg-slate-50 lg:min-h-0 lg:flex-[1.55]'
+                    : 'min-h-[210px] bg-gradient-to-b from-neutral-200 via-neutral-100 to-neutral-300 lg:min-h-0 lg:flex-1'
+                }`}
+              >
+                {/* Product Background Image */}
                 <img
-                  src={activeProduct.image}
-                  alt={activeProduct.title}
-                  draggable={false}
-                  className="h-56 w-full max-w-[300px] object-contain mix-blend-multiply sm:h-64 lg:h-72 lg:max-w-[340px]"
+                  src={product.image}
+                  alt={product.title}
+                  className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-[opacity,transform] duration-500 ease-out ${
+                    isActive
+                      ? 'scale-105 opacity-[0.14]'
+                      : 'scale-100 opacity-95 group-hover/panel:scale-105'
+                  }`}
                 />
-              </div>
 
-              {/* Right Column: Header, Two-Tone Title & Feature Rows */}
-              <div className="flex flex-col justify-center p-6 sm:p-8 lg:col-span-7 lg:py-8 lg:pr-10 lg:pl-8">
-                {/* Top Meta Row */}
-                <div>
-                  <span className="text-xs font-bold tracking-[0.16em] text-brand-grey uppercase">
-                    VORA SEAL &middot; {activeProduct.subtitle}
-                  </span>
+                {/* Soft Studio Scrim for Inactive Panels */}
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent transition-opacity duration-400 group-hover/panel:from-black/65 ${
+                    isActive ? 'opacity-0' : 'opacity-100'
+                  }`}
+                />
+
+                {/* Active Panel: Clean White Editorial Content (Always Mounted for Zero-Lag Fade + Glide) */}
+                <div
+                  aria-hidden={!isActive}
+                  className={`relative z-10 flex h-full flex-col justify-center px-6 py-8 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-10 lg:absolute lg:inset-0 lg:px-12 ${
+                    isActive
+                      ? 'translate-y-0 opacity-100 delay-100'
+                      : 'pointer-events-none hidden translate-y-3 opacity-0 lg:flex'
+                  }`}
+                >
+                  <div className="w-full max-w-full lg:w-[440px] xl:w-[500px]">
+                    {/* Brand Mark + Two-Tone Heading */}
+                    <div className="flex items-center gap-3">
+                      <VoraMark className="h-7 w-7 shrink-0 text-brand-red sm:h-8 sm:w-8" />
+                      <h3 className="text-xl font-extrabold tracking-tight sm:text-2xl lg:text-[26px]">
+                        <span className="text-brand-grey-dark">
+                          {product.titleLight}{' '}
+                        </span>
+                        <span className="text-brand-red">
+                          {product.titleBold}
+                        </span>
+                      </h3>
+                    </div>
+
+                    {/* Description */}
+                    <p className="mt-4 max-w-xl font-sans text-sm leading-relaxed text-brand-grey sm:text-base">
+                      {product.description}
+                    </p>
+
+                    {/* Concise Feature Points */}
+                    <ul className="mt-4 space-y-2">
+                      {product.features.map((feature) => (
+                        <li
+                          key={feature}
+                          className="flex items-start gap-2.5 font-sans text-xs leading-snug font-medium text-brand-grey-dark sm:text-sm"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-red"
+                          />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    {/* Read More Button */}
+                    <div className="mt-5">
+                      <ArrowFillButton href="#contact" size="sm">
+                        Read More
+                      </ArrowFillButton>
+                    </div>
+                  </div>
                 </div>
 
-                {/* Two-Tone Product Title */}
-                <h3 className="mt-4 text-2xl font-extrabold tracking-tight sm:text-3xl lg:text-[2rem]">
-                  <span className="text-brand-grey-dark">
-                    {activeProduct.titleDark}{' '}
+                {/* Inactive Panel: Bottom Horizontal White Title (Always Mounted for Smooth Cross-Fade) */}
+                <div
+                  aria-hidden={isActive}
+                  className={`relative z-10 flex items-end justify-between px-6 pb-6 pt-16 transition-[opacity,transform] duration-300 ease-out sm:px-8 lg:absolute lg:inset-x-0 lg:bottom-0 ${
+                    isActive
+                      ? 'pointer-events-none hidden translate-y-2 opacity-0 lg:flex'
+                      : 'translate-y-0 opacity-100'
+                  }`}
+                >
+                  <h3 className="text-sm font-bold tracking-wide text-white drop-shadow-sm sm:text-base">
+                    {product.title}
+                  </h3>
+                  <span className="text-xs font-semibold tracking-wider text-white/80 uppercase opacity-0 transition-opacity duration-300 group-hover/panel:opacity-100">
+                    View &rarr;
                   </span>
-                  <span className="text-brand-red">
-                    {activeProduct.titleRed}
-                  </span>
-                </h3>
-
-                {/* Feature Pill Cards */}
-                <ul className="mt-6 space-y-3">
-                  {activeProduct.features.map((feature) => (
-                    <li
-                      key={feature.text}
-                      data-feature-row
-                      className="flex items-center gap-3.5 rounded-xl bg-brand-grey-light/85 p-2.5 pr-4 shadow-2xs backdrop-blur-xs"
-                    >
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-red-light text-brand-red">
-                        <FeatureIcon type={feature.icon} />
-                      </span>
-                      <span
-                        aria-hidden="true"
-                        className="h-7 w-[2px] shrink-0 rounded-full bg-brand-red"
-                      />
-                      <span className="text-xs leading-snug font-medium text-brand-grey-dark sm:text-sm">
-                        {feature.text}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+                </div>
               </div>
-            </div>
-          </div>
-
-          {/* Next Button */}
-          <button
-            ref={nextBtnRef}
-            type="button"
-            onClick={() => go(activeIndex + 1)}
-            aria-label="Next product"
-            className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-red text-brand-white shadow-md transition hover:bg-brand-red-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red sm:inline-flex cursor-pointer"
-          >
-            <svg
-              className="h-5 w-5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={2.2}
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M9 5l7 7-7 7"
-              />
-            </svg>
-          </button>
+            )
+          })}
         </div>
       </div>
     </section>

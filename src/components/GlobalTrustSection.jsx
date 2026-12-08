@@ -43,7 +43,7 @@ export default function GlobalTrustSection() {
     <section
       ref={sectionRef}
       id="global-trust"
-      className="relative overflow-hidden border-t border-brand-grey-border/70 bg-brand-grey-light/40 py-8 sm:py-10 lg:py-10"
+      className="relative mt-8 overflow-hidden border-t border-brand-grey-border/70 bg-brand-grey-light/40 py-10 sm:mt-10 sm:py-12 lg:mt-12 lg:py-14"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
@@ -57,7 +57,7 @@ export default function GlobalTrustSection() {
               </h2>
             </div>
 
-            <div className="mt-5 rounded-2xl border border-brand-grey-dark/20 bg-brand-grey-dark p-6 shadow-lg sm:p-8">
+            <div className="mt-5 rounded-2xl border border-white/10 bg-black p-6 shadow-lg sm:p-8">
               <p className="text-sm leading-relaxed text-brand-grey-light/95 sm:text-[15px] sm:leading-7">
                 Our seals have been accepted widely by various industries
                 worldwide, including Pharma, Cosmetics, Food &amp; Beverages,
