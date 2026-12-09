@@ -10,28 +10,36 @@ const milestones = [
     year: '1990',
     title: 'Foundation of Vora Packaging',
     description:
-      'Established with a focused vision to manufacture reliable, precision-engineered closure sealing liners for pharmaceutical and food industries across India.',
-    image: '/home/about.png',
+      'Pioneered EPE Cap Seals in India, replacing PVC Cork Liners with CO2 Foaming Technology',
+    image: '/About/jounery/1990.png',
     alt: 'Early manufacturing facility and precision sealing operations',
   },
   {
-    year: '1998',
+    year: '1992',
     title: 'Expansion of Laminated Liners',
     description:
-      'Scaled production capabilities with multi-layer laminated and foam wadding lines, serving fast-growing FMCG, agrochemical, and nutraceutical brands.',
-    image: '/About/why1.png',
+      'Upgraded to Co-extruded 3-layer EPE Cap Seals with CO₂ Gas Forming Technology.\nCompany was recognized with India Star Merit Award for Innovative Packaging.',
+    image: '/About/jounery/1992.png',
     alt: 'Laminated liner production and quality inspection',
   },
   {
-    year: '2009',
+    year: '1994',
     title: 'Indigenous IHS & ISO Accreditation',
     description:
-      'Established plant for Aluminium Foil IHS Cap Liners with indigenous technology, leading to international exports. Doubled production with BOEPE technology and achieved ISO quality accreditation.',
+      'Successfully transitioned from Freon gas to CO2 gas foaming technology with aid from UNESCO. ',
+    image: '/About/jounery/1994.png',
+    alt: 'Aluminium foil induction heat seal liner manufacturing plant',
+  },
+  {
+    year: '1995',
+    title: 'Indigenous IHS & ISO Accreditation',
+    description:
+      'Successfully transitioned from Freon gas to CO2 gas foaming technology with aid from UNESCO. ',
     image: '/home/industry.png',
     alt: 'Aluminium foil induction heat seal liner manufacturing plant',
   },
   {
-    year: '2016',
+    year: '2003',
     title: 'US FDA DMF & Cleanroom Line',
     description:
       'Commissioned dedicated cleanroom manufacturing and achieved US FDA Drug Master File (DMF) registration to support regulated global pharmaceutical exports.',
@@ -39,7 +47,7 @@ const milestones = [
     alt: 'Cleanroom pharmaceutical liner production line',
   },
   {
-    year: '2020',
+    year: '2007',
     title: 'ISO 22000:2018 & Global Reach',
     description:
       'Upgraded food-safety and hygiene management systems to ISO 22000:2018, expanding exports to 25+ countries with custom-printed tamper-evident closures.',
@@ -47,103 +55,113 @@ const milestones = [
     alt: 'Food-grade foil liners and sealed glass jar packaging',
   },
   {
-    year: 'Today',
+    year: '2009',
     title: 'Trusted Global Sealing Partner',
     description:
       'Delivering billions of induction, non-induction, and specialty laminated liners annually with automated inspection, R&D innovation, and 100+ industrial partners.',
     image: '/home/Cobalt Bottle and Silver Heat Seal Liners.png',
     alt: 'Modern induction heat seal liners and cobalt bottle closure',
   },
+  {
+    year: '2010',
+    title: 'Indigenous IHS & ISO Accreditation',
+    description:
+      'Successfully transitioned from Freon gas to CO2 gas foaming technology with aid from UNESCO. ',
+    image: '/home/industry.png',
+    alt: 'Aluminium foil induction heat seal liner manufacturing plant',
+  },
+  {
+    year: '2011',
+    title: 'Indigenous IHS & ISO Accreditation',
+    description:
+      'Successfully transitioned from Freon gas to CO2 gas foaming technology with aid from UNESCO. ',
+    image: '/home/industry.png',
+    alt: 'Aluminium foil induction heat seal liner manufacturing plant',
+  },
+  {
+    year: '2012-13',
+    title: 'Indigenous IHS & ISO Accreditation',
+    description:
+      'Successfully transitioned from Freon gas to CO2 gas foaming technology with aid from UNESCO. ',
+    image: '/home/industry.png',
+    alt: 'Aluminium foil induction heat seal liner manufacturing plant',
+  },
+  {
+    year: '2013-14',
+    title: 'Indigenous IHS & ISO Accreditation',
+    description:
+      'Successfully transitioned from Freon gas to CO2 gas foaming technology with aid from UNESCO. ',
+    image: '/home/industry.png',
+    alt: 'Aluminium foil induction heat seal liner manufacturing plant',
+  },
+  {
+    year: '2017',
+    title: 'Indigenous IHS & ISO Accreditation',
+    description:
+      'Successfully transitioned from Freon gas to CO2 gas foaming technology with aid from UNESCO. ',
+    image: '/home/industry.png',
+    alt: 'Aluminium foil induction heat seal liner manufacturing plant',
+  },
+  {
+    year: '2018',
+    title: 'Indigenous IHS & ISO Accreditation',
+    description:
+      'Successfully transitioned from Freon gas to CO2 gas foaming technology with aid from UNESCO. ',
+    image: '/home/industry.png',
+    alt: 'Aluminium foil induction heat seal liner manufacturing plant',
+  },
+  {
+    year: '2019',
+    title: 'Indigenous IHS & ISO Accreditation',
+    description:
+      'Successfully transitioned from Freon gas to CO2 gas foaming technology with aid from UNESCO. ',
+    image: '/home/industry.png',
+    alt: 'Aluminium foil induction heat seal liner manufacturing plant',
+  },
 ]
 
-const CX = 210
-const CY = 210
-const OUTER_R = 192
-const INNER_R = 94
-const GAP_DEG = 2.6
-
-function polarToCartesian(cx, cy, r, angleDeg) {
-  const rad = (angleDeg * Math.PI) / 180
-  return {
-    x: cx + r * Math.cos(rad),
-    y: cy + r * Math.sin(rad),
-  }
-}
-
-function createWedgePath(index, total) {
-  const step = 360 / total
-  const centerAngle = index * step
-  const startAngle = centerAngle - step / 2 + GAP_DEG
-  const endAngle = centerAngle + step / 2 - GAP_DEG
-
-  const p1 = polarToCartesian(CX, CY, OUTER_R, startAngle)
-  const p2 = polarToCartesian(CX, CY, OUTER_R, endAngle)
-  const p3 = polarToCartesian(CX, CY, INNER_R, endAngle)
-  const p4 = polarToCartesian(CX, CY, INNER_R, startAngle)
-
-  const largeArc = endAngle - startAngle > 180 ? 1 : 0
-
-  return [
-    `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)}`,
-    `A ${OUTER_R} ${OUTER_R} 0 ${largeArc} 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`,
-    `L ${p3.x.toFixed(2)} ${p3.y.toFixed(2)}`,
-    `A ${INNER_R} ${INNER_R} 0 ${largeArc} 0 ${p4.x.toFixed(2)} ${p4.y.toFixed(2)}`,
-    'Z',
-  ].join(' ')
-}
-
-function getWedgeLabelPos(index, total) {
-  const step = 360 / total
-  const midR = (OUTER_R + INNER_R) / 2
-  return polarToCartesian(CX, CY, midR, index * step)
-}
-
-function FactoryIcon({ className = 'h-9 w-9' }) {
-  return (
-    <svg
-      viewBox="0 0 48 48"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="M6 40V22l10 6V22l10 6V16h12v24H6Z" />
-      <path d="M30 16V8h6v8" />
-      <path d="M33 8c0-2.5 2-4 4.5-4" />
-      <path d="M12 34h4v6h-4v-6Z" />
-      <path d="M21 34h4v6h-4v-6Z" />
-      <path d="M30 28h4v4h-4v-4Z" />
-    </svg>
-  )
-}
+const VISIBLE_WINDOW = 5
 
 export default function OurJourneySection() {
-  const [activeIndex, setActiveIndex] = useState(2)
+  const [activeIndex, setActiveIndex] = useState(0)
   const sectionRef = useRef(null)
+  const contentRef = useRef(null)
 
+  const total = milestones.length
   const activeMilestone = milestones[activeIndex]
-  const leftMilestones = milestones.slice(0, 3)
-  const rightMilestones = milestones.slice(3, 6)
+  const nextIndex = (activeIndex + 1) % total
+  const nextMilestone = milestones[nextIndex]
+
+  // Compute a 5-year sliding window centered on activeIndex
+  const half = Math.floor(VISIBLE_WINDOW / 2)
+  let windowStart = Math.max(0, activeIndex - half)
+  if (windowStart + VISIBLE_WINDOW > total) {
+    windowStart = Math.max(0, total - VISIBLE_WINDOW)
+  }
+  const visibleMilestones = milestones
+    .slice(windowStart, windowStart + VISIBLE_WINDOW)
+    .map((item, offset) => ({ ...item, idx: windowStart + offset }))
+
+  const progressPct = ((activeIndex + 1) / total) * 100
+
+  const goPrev = () => setActiveIndex((prev) => (prev - 1 + total) % total)
+  const goNext = () => setActiveIndex((prev) => (prev + 1) % total)
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches
-    if (prefersReducedMotion || !sectionRef.current) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!sectionRef.current) return
 
     const ctx = gsap.context(() => {
-      gsap.from('[data-journey-animate]', {
+      gsap.from('[data-journey-enter]', {
         y: 26,
         opacity: 0,
-        duration: 0.75,
-        stagger: 0.12,
+        duration: 0.9,
+        stagger: 0.14,
         ease: 'power3.out',
+        clearProps: 'transform',
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'top 78%',
+          start: 'top 80%',
           once: true,
         },
       })
@@ -152,297 +170,262 @@ export default function OurJourneySection() {
     return () => ctx.revert()
   }, [])
 
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!contentRef.current) return
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        contentRef.current,
+        { y: 18, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.65,
+          ease: 'power3.out',
+          clearProps: 'transform',
+        },
+      )
+    }, contentRef)
+
+    return () => ctx.revert()
+  }, [activeIndex])
+
   return (
     <section
       id="our-journey"
       ref={sectionRef}
-      className="relative overflow-hidden border-t border-brand-grey-border/70 bg-gradient-to-b from-brand-white via-brand-white to-brand-red-light/40 py-14 sm:py-16 lg:py-20"
+      className="relative isolate flex min-h-[500px] items-center overflow-hidden bg-slate-950 py-10 sm:min-h-[540px] sm:py-12 lg:min-h-[560px] lg:py-14"
     >
-      {/* Subtle Top-Right Soft Red Ambient Glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-brand-red/5 blur-3xl"
-      />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div data-journey-animate className="mx-auto max-w-3xl text-center">
-          <div className="inline-block">
-            <SectionTag>Our Journey</SectionTag>
-          </div>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-brand-grey-dark uppercase sm:text-4xl">
-            A Legacy of{' '}
-            <span className="text-brand-red">Trust, Quality</span> and{' '}
-            <span className="text-brand-red">Innovation</span>
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-brand-grey sm:text-base">
-            Select any milestone year or ring segment to explore how Vora
-            Packaging evolved into a globally trusted closure sealing partner.
-          </p>
-        </div>
-
-        {/* Main Circular Ring Timeline Grid */}
-        <div
-          data-journey-animate
-          className="mt-10 grid items-center gap-8 lg:mt-12 lg:grid-cols-[120px_minmax(320px,420px)_1fr_120px] lg:gap-6"
-        >
-          {/* Left Vertical Year Timeline */}
-          <div className="order-2 flex justify-center lg:order-1">
-            <div className="relative flex flex-row items-center gap-5 sm:gap-8 lg:flex-col lg:items-end lg:gap-10">
-              {/* Vertical Connecting Line (Desktop) */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute top-3 right-[11px] bottom-3 hidden w-0.5 bg-slate-300 lg:block"
-              />
-              {/* Horizontal Connecting Line (Mobile/Tablet) */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute top-[11px] right-4 left-4 h-0.5 bg-slate-300 lg:hidden"
-              />
-
-              {leftMilestones.map((item, idx) => {
-                const isActive = activeIndex === idx
-                return (
-                  <button
-                    key={item.year}
-                    type="button"
-                    onClick={() => setActiveIndex(idx)}
-                    aria-pressed={isActive}
-                    className="group relative z-10 flex cursor-pointer flex-col-reverse items-center gap-2 focus:outline-none lg:flex-row lg:gap-4"
-                  >
-                    <span
-                      className={`text-base font-extrabold tracking-tight transition-colors duration-200 sm:text-lg ${
-                        isActive
-                          ? 'text-brand-red'
-                          : 'text-brand-grey-dark group-hover:text-brand-red'
-                      }`}
-                    >
-                      {item.year}
-                    </span>
-                    <span
-                      className={`flex h-6 w-6 items-center justify-center rounded-full bg-white transition-all duration-200 ${
-                        isActive
-                          ? 'border-[5px] border-brand-red shadow-[0_0_0_4px_rgba(220,38,38,0.16)]'
-                          : 'border-2 border-slate-400 group-hover:border-brand-red'
-                      }`}
-                    />
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-
-          {/* Center-Left Circular Segmented Photo Ring */}
-          <div className="order-1 mx-auto w-full max-w-[360px] sm:max-w-[400px] lg:order-2 lg:max-w-[420px]">
-            <div className="relative aspect-square w-full rounded-full bg-white p-2 shadow-[0_20px_50px_rgba(15,23,42,0.12)] ring-1 ring-slate-200/80">
-              <svg
-                viewBox="0 0 420 420"
-                className="h-full w-full overflow-visible"
-                role="img"
-                aria-label="Our Journey interactive milestone ring"
-              >
-                <defs>
-                  {milestones.map((item, idx) => (
-                    <clipPath key={item.year} id={`journey-wedge-${idx}`}>
-                      <path d={createWedgePath(idx, milestones.length)} />
-                    </clipPath>
-                  ))}
-                  <linearGradient
-                    id="journey-active-grad"
-                    x1="0%"
-                    y1="0%"
-                    x2="100%"
-                    y2="100%"
-                  >
-                    <stop offset="0%" stopColor="#ef4444" />
-                    <stop offset="55%" stopColor="#dc2626" />
-                    <stop offset="100%" stopColor="#991b1b" />
-                  </linearGradient>
-                  <filter
-                    id="journey-grayscale"
-                    x="0%"
-                    y="0%"
-                    width="100%"
-                    height="100%"
-                  >
-                    <feColorMatrix type="saturate" values="0.15" />
-                  </filter>
-                </defs>
-
-                {milestones.map((item, idx) => {
-                  const isActive = activeIndex === idx
-                  const wedgePath = createWedgePath(idx, milestones.length)
-                  const labelPos = getWedgeLabelPos(idx, milestones.length)
-
-                  return (
-                    <g
-                      key={item.year}
-                      onClick={() => setActiveIndex(idx)}
-                      className="cursor-pointer transition-opacity duration-300"
-                    >
-                      {isActive ? (
-                        <path
-                          d={wedgePath}
-                          fill="url(#journey-active-grad)"
-                          className="transition-all duration-300"
-                        />
-                      ) : (
-                        <g clipPath={`url(#journey-wedge-${idx})`}>
-                          <image
-                            href={item.image}
-                            x="10"
-                            y="10"
-                            width="400"
-                            height="400"
-                            preserveAspectRatio="xMidYMid slice"
-                            filter="url(#journey-grayscale)"
-                          />
-                          <path
-                            d={wedgePath}
-                            fill="rgba(15, 23, 42, 0.22)"
-                            className="transition-colors duration-200 hover:fill-brand-red/30"
-                          />
-                        </g>
-                      )}
-
-                      {/* Active Year Label Inside Highlighted Wedge */}
-                      {isActive && (
-                        <text
-                          x={labelPos.x}
-                          y={labelPos.y}
-                          textAnchor="middle"
-                          dominantBaseline="central"
-                          className="pointer-events-none fill-white text-[22px] font-extrabold tracking-tight"
-                        >
-                          {item.year}
-                        </text>
-                      )}
-                    </g>
-                  )
-                })}
-              </svg>
-
-              {/* Center Hub */}
-              <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                <div className="flex h-[42%] w-[42%] flex-col items-center justify-center rounded-full bg-white text-center shadow-[0_10px_30px_rgba(15,23,42,0.14)] ring-4 ring-white">
-                  <FactoryIcon className="h-8 w-8 text-brand-red sm:h-10 sm:w-10" />
-                  <span className="mt-1.5 text-lg leading-tight font-extrabold text-brand-grey-dark sm:text-xl">
-                    Our
-                    <br />
-                    Journey
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Right-Side Active Milestone Detail Panel */}
-          <div className="order-4 lg:order-3">
-            <div className="border-l-2 border-brand-grey-border/80 pl-5 sm:pl-7">
-              <div className="flex items-center gap-3.5">
-                <FactoryIcon className="h-10 w-10 shrink-0 text-brand-red sm:h-12 sm:w-12" />
-                <span className="text-4xl font-extrabold tracking-tight text-brand-red sm:text-5xl">
-                  {activeMilestone.year}
-                </span>
-              </div>
-
-              <h3 className="mt-4 text-xl font-bold text-brand-grey-dark sm:text-2xl">
-                {activeMilestone.title}
-              </h3>
-
-              <p className="mt-2.5 text-sm leading-relaxed text-brand-grey sm:text-base">
-                {activeMilestone.description}
-              </p>
-
-              {/* Quick Step Indicator / Navigation */}
-              <div className="mt-5 flex items-center gap-2">
-                {milestones.map((item, idx) => (
-                  <button
-                    key={item.year}
-                    type="button"
-                    onClick={() => setActiveIndex(idx)}
-                    aria-label={`View milestone ${item.year}`}
-                    className={`h-2 cursor-pointer rounded-full transition-all duration-300 ${
-                      activeIndex === idx
-                        ? 'w-8 bg-brand-red'
-                        : 'w-2.5 bg-slate-300 hover:bg-brand-red/50'
-                    }`}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Right Vertical Year Timeline */}
-          <div className="order-3 flex justify-center lg:order-4">
-            <div className="relative flex flex-row items-center gap-5 sm:gap-8 lg:flex-col lg:items-start lg:gap-10">
-              {/* Vertical Connecting Line (Desktop) */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute top-3 bottom-3 left-[11px] hidden w-0.5 bg-slate-300 lg:block"
-              />
-              {/* Horizontal Connecting Line (Mobile/Tablet) */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute top-[11px] right-4 left-4 h-0.5 bg-slate-300 lg:hidden"
-              />
-
-              {rightMilestones.map((item, offsetIdx) => {
-                const idx = offsetIdx + 3
-                const isActive = activeIndex === idx
-                return (
-                  <button
-                    key={item.year}
-                    type="button"
-                    onClick={() => setActiveIndex(idx)}
-                    aria-pressed={isActive}
-                    className="group relative z-10 flex cursor-pointer flex-col items-center gap-2 focus:outline-none lg:flex-row lg:gap-4"
-                  >
-                    <span
-                      className={`flex h-6 w-6 items-center justify-center rounded-full bg-white transition-all duration-200 ${
-                        isActive
-                          ? 'border-[5px] border-brand-red shadow-[0_0_0_4px_rgba(220,38,38,0.16)]'
-                          : 'border-2 border-slate-400 group-hover:border-brand-red'
-                      }`}
-                    />
-                    <span
-                      className={`text-base font-extrabold tracking-tight transition-colors duration-200 sm:text-lg ${
-                        isActive
-                          ? 'text-brand-red'
-                          : 'text-brand-grey-dark group-hover:text-brand-red'
-                      }`}
-                    >
-                      {item.year}
-                    </span>
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-        </div>
+      {/* Full-Bleed Cross-Fading Milestone Background Photography */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-20">
+        {milestones.map((item, idx) => (
+          <img
+            key={item.year}
+            src={item.image}
+            alt={item.alt}
+            className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ease-out ${
+              activeIndex === idx ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+        ))}
       </div>
 
-      {/* Bottom Curved Red Wave Ribbon */}
+      {/* Cinematic Dark Vignette & Left-to-Right Readability Gradient */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 bottom-0 left-0 overflow-hidden leading-none"
-      >
-        <svg
-          viewBox="0 0 1440 110"
-          preserveAspectRatio="none"
-          className="h-12 w-full sm:h-16 lg:h-20"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-slate-950/92 via-slate-950/75 to-slate-950/35"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/50"
+      />
+
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col justify-between gap-8 px-4 sm:px-6 lg:px-8">
+        {/* Top Row: Section Tag */}
+        <div
+          data-journey-enter
+          className="flex items-center justify-between gap-4"
         >
-          <path
-            d="M0,40 C320,100 620,115 960,82 C1200,58 1340,24 1440,8 L1440,110 L0,110 Z"
-            fill="#fecaca"
-            fillOpacity="0.45"
-          />
-          <path
-            d="M0,62 C360,115 760,112 1120,76 C1280,60 1380,40 1440,28 L1440,110 L0,110 Z"
-            fill="#dc2626"
-            fillOpacity="0.88"
-          />
-        </svg>
+          <SectionTag>Our Journey</SectionTag>
+        </div>
+
+        {/* Center Stage: Left Vertical Year Rail + Active Milestone Content */}
+        <div
+          data-journey-enter
+          className="grid items-center gap-8 lg:grid-cols-[120px_1fr] lg:gap-14"
+        >
+          {/* Left Vertical Year Rail (Desktop) */}
+          <div className="hidden lg:flex lg:flex-col lg:items-center">
+            <button
+              type="button"
+              onClick={goPrev}
+              aria-label="Previous milestone"
+              className="mb-3 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-white/70 transition hover:bg-white/10 hover:text-white"
+            >
+              <svg
+                className="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M5 15l7-7 7 7"
+                />
+              </svg>
+            </button>
+
+            <div className="flex flex-col items-center">
+              {visibleMilestones.map((item, pos) => {
+                const isActive = item.idx === activeIndex
+                return (
+                  <div key={item.year} className="flex flex-col items-center">
+                    <button
+                      type="button"
+                      onClick={() => setActiveIndex(item.idx)}
+                      aria-pressed={isActive}
+                      className={`relative cursor-pointer px-2 py-1 text-center font-display transition-all duration-300 focus:outline-none ${
+                        isActive
+                          ? 'text-lg font-extrabold tracking-tight text-brand-red'
+                          : 'text-sm font-semibold text-white/75 hover:text-white'
+                      }`}
+                    >
+                      {item.year}
+                    </button>
+
+                    {pos < visibleMilestones.length - 1 && (
+                      <span
+                        aria-hidden="true"
+                        className="my-1.5 h-5 w-px bg-white/30"
+                      />
+                    )}
+                  </div>
+                )
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={goNext}
+              aria-label="Next milestone"
+              className="mt-3 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-white/70 transition hover:bg-white/10 hover:text-white"
+            >
+              <svg
+                className="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </button>
+          </div>
+
+          {/* Mobile / Tablet Year Strip */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 lg:hidden">
+            {milestones.map((item, idx) => {
+              const isActive = idx === activeIndex
+              return (
+                <button
+                  key={item.year}
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  aria-pressed={isActive}
+                  className={`shrink-0 cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-bold transition ${
+                    isActive
+                      ? 'border-brand-red bg-brand-red text-white'
+                      : 'border-white/25 bg-white/5 text-white/80 hover:border-white/50 hover:text-white'
+                  }`}
+                >
+                  {item.year}
+                </button>
+              )
+            })}
+          </div>
+
+          {/* Active Milestone Content */}
+          <div ref={contentRef} className="max-w-xl">
+            {/* Giant Hollow Outlined Year */}
+            <div className="font-display text-5xl leading-none font-extrabold tracking-tight text-transparent [-webkit-text-stroke:1.8px_#ef4444] sm:text-6xl lg:text-[4.5rem]">
+              {activeMilestone.year}
+            </div>
+
+            {/* Milestone Title */}
+            <h2 className="mt-3 text-xl font-bold tracking-tight text-white sm:text-2xl">
+              {activeMilestone.title}
+            </h2>
+
+            {/* Milestone Description */}
+            <p className="mt-2.5 whitespace-pre-line font-sans text-sm leading-relaxed text-slate-200 sm:text-base">
+              {activeMilestone.description}
+            </p>
+
+            {/* Next Milestone Action Link */}
+            <button
+              type="button"
+              onClick={goNext}
+              className="group mt-5 inline-flex cursor-pointer items-center gap-2.5 text-sm font-semibold text-brand-red transition-colors hover:text-white"
+            >
+              <svg
+                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M5 12h14M13 6l6 6-6 6"
+                />
+              </svg>
+              <span>
+                {nextMilestone.year} &mdash; {nextMilestone.title}
+              </span>
+            </button>
+          </div>
+        </div>
+
+        {/* Bottom Progress Indicator + Counter */}
+        <div
+          data-journey-enter
+          className="flex flex-wrap items-center justify-between gap-4 pt-2"
+        >
+          <div className="flex flex-col gap-2">
+            <span className="font-sans text-xs font-semibold tracking-wider text-white/80">
+              {activeIndex + 1} / {total}
+            </span>
+            <svg
+              viewBox="0 0 100 2"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              className="h-[3px] w-56 sm:w-64"
+            >
+              <rect
+                x="0"
+                y="0"
+                width="100"
+                height="2"
+                fill="rgba(255,255,255,0.28)"
+              />
+              <rect
+                x="0"
+                y="0"
+                width={progressPct}
+                height="2"
+                fill="#ef4444"
+              />
+            </svg>
+          </div>
+
+          {/* All Years Quick Jump Pills (Desktop) */}
+          <div className="hidden flex-wrap items-center gap-1.5 lg:flex">
+            {milestones.map((item, idx) => (
+              <button
+                key={item.year}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                aria-label={`Jump to ${item.year}`}
+                className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${
+                  activeIndex === idx
+                    ? 'w-6 bg-brand-red'
+                    : 'w-1.5 bg-white/30 hover:bg-white/60'
+                }`}
+              />
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   )

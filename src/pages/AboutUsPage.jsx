@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import SectionTag from '../components/SectionTag'
 import ArrowFillButton from '../components/ArrowFillButton'
 import OurJourneySection from '../components/OurJourneySection'
+import LeadershipSection from '../components/LeadershipSection'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -737,6 +738,7 @@ export default function AboutUsPage() {
      
 
       <OurJourneySection />
+      <LeadershipSection />
     </main>
   )
 }

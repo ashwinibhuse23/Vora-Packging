@@ -182,7 +182,7 @@ export default function IndustriesSection() {
     <section
       ref={sectionRef}
       id="industries"
-      className="relative overflow-hidden border-t border-brand-grey-border/70 bg-brand-white pt-12 pb-8 sm:pt-16 sm:pb-10"
+      className="relative overflow-hidden border-t border-brand-grey-border/70 bg-brand-white pt-12 pb-12 sm:pt-16 sm:pb-14"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}

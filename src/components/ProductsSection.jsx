@@ -81,30 +81,102 @@ function VoraMark({ className = 'h-7 w-7' }) {
 }
 
 export default function ProductsSection() {
-  const [activeIndex, setActiveIndex] = useState(1)
+  const [activeIndex, setActiveIndex] = useState(0)
   const sectionRef = useRef(null)
+  const panelsRef = useRef(null)
+
+  useEffect(() => {
+    const panelsEl = panelsRef.current
+    if (!panelsEl) return
+
+    const resetToFirstProduct = () => setActiveIndex(0)
+    const handleOutsidePointer = (event) => {
+      if (!panelsEl.contains(event.target)) {
+        setActiveIndex(0)
+      }
+    }
+
+    panelsEl.addEventListener('mouseleave', resetToFirstProduct)
+    document.addEventListener('pointerdown', handleOutsidePointer)
+
+    return () => {
+      panelsEl.removeEventListener('mouseleave', resetToFirstProduct)
+      document.removeEventListener('pointerdown', handleOutsidePointer)
+    }
+  }, [])
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     if (!sectionRef.current) return
 
     const ctx = gsap.context(() => {
-      gsap.from('[data-products-animate]', {
-        y: 24,
-        opacity: 0,
-        duration: 0.85,
-        stagger: 0.14,
-        ease: 'power3.out',
+      const tl = gsap.timeline({
+        defaults: { ease: 'power3.out' },
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'top 82%',
+          start: 'top 80%',
           once: true,
         },
       })
+
+      tl.fromTo(
+        '[data-products-tag]',
+        { y: -16, opacity: 0 },
+        { y: 0, opacity: 1, duration: 1.2, clearProps: 'transform' },
+        0.1,
+      )
+        .fromTo(
+          '[data-products-heading]',
+          { y: 26, scale: 1.03, opacity: 0 },
+          { y: 0, scale: 1, opacity: 1, duration: 1.45, clearProps: 'transform' },
+          '-=0.85',
+        )
+        .fromTo(
+          '[data-products-intro]',
+          { x: 24, opacity: 0 },
+          { x: 0, opacity: 1, duration: 1.3, clearProps: 'transform' },
+          '-=1.05',
+        )
+        .fromTo(
+          '[data-products-panel]',
+          { y: 42, scale: 0.97, opacity: 0 },
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 1.45,
+            stagger: 0.22,
+            clearProps: 'transform',
+          },
+          '-=1.0',
+        )
     }, sectionRef)
 
     return () => ctx.revert()
   }, [])
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!panelsRef.current) return
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '[data-product-feature="active"]',
+        { y: 20, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 1.05,
+          stagger: 0.24,
+          delay: 0.22,
+          ease: 'power3.out',
+          overwrite: 'auto',
+        },
+      )
+    }, panelsRef)
+
+    return () => ctx.revert()
+  }, [activeIndex])
 
   return (
     <section
@@ -131,18 +203,23 @@ export default function ProductsSection() {
       </div>
 
       {/* Section Header */}
-      <div
-        data-products-animate
-        className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
-      >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
           <div>
-            <SectionTag>Our Products</SectionTag>
-            <h2 className="mt-2.5 text-3xl font-extrabold tracking-tight text-brand-grey-dark uppercase sm:text-4xl">
+            <div data-products-tag className="inline-block">
+              <SectionTag>Our Products</SectionTag>
+            </div>
+            <h2
+              data-products-heading
+              className="mt-2.5 text-3xl font-extrabold tracking-tight text-brand-grey-dark uppercase sm:text-4xl"
+            >
               Engineered <span className="text-brand-red">Sealing Liners</span>
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-brand-grey">
+          <p
+            data-products-intro
+            className="max-w-md text-sm leading-relaxed text-brand-grey"
+          >
             Hover or select any product category to preview its sealing
             performance, construction, and applications.
           </p>
@@ -150,13 +227,17 @@ export default function ProductsSection() {
       </div>
 
       {/* Full-Width Split-Panel Showcase (Matches Reference Design) */}
-      <div data-products-animate className="mt-7 w-full sm:mt-9">
-        <div className="mx-auto flex w-full max-w-[1600px] flex-col border-y border-brand-grey-border/70 lg:h-[430px] lg:flex-row">
+      <div className="mt-7 w-full sm:mt-9">
+        <div
+          ref={panelsRef}
+          className="mx-auto flex w-full max-w-[1600px] flex-col border-y border-brand-grey-border/70 lg:h-[430px] lg:flex-row"
+        >
           {products.map((product, idx) => {
             const isActive = activeIndex === idx
             return (
               <div
                 key={product.id}
+                data-products-panel
                 onMouseEnter={() => setActiveIndex(idx)}
                 onClick={() => setActiveIndex(idx)}
                 onFocus={() => setActiveIndex(idx)}
@@ -164,7 +245,7 @@ export default function ProductsSection() {
                 role="button"
                 aria-expanded={isActive}
                 aria-label={`${product.title} — ${product.subtitle}`}
-                className={`group/panel relative flex cursor-pointer flex-col justify-end overflow-hidden border-b border-brand-grey-border/70 transition-[flex-grow,min-height,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-red lg:border-r lg:border-b-0 lg:last:border-r-0 ${
+                className={`group/panel relative flex cursor-pointer flex-col justify-end overflow-hidden border-b border-brand-grey-border/70 transition-[flex-grow,min-height,background-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-red lg:border-r lg:border-b-0 lg:last:border-r-0 ${
                   isActive
                     ? 'min-h-[340px] bg-slate-50 lg:min-h-0 lg:flex-[1.55]'
                     : 'min-h-[210px] bg-gradient-to-b from-neutral-200 via-neutral-100 to-neutral-300 lg:min-h-0 lg:flex-1'
@@ -189,18 +270,24 @@ export default function ProductsSection() {
                   }`}
                 />
 
-                {/* Active Panel: Clean White Editorial Content (Always Mounted for Zero-Lag Fade + Glide) */}
+                {/* Active Panel: Clean White Editorial Content (Always Mounted for Slow, Staggered Glide) */}
                 <div
                   aria-hidden={!isActive}
-                  className={`relative z-10 flex h-full flex-col justify-center px-6 py-8 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-10 lg:absolute lg:inset-0 lg:px-12 ${
+                  className={`relative z-10 flex h-full flex-col justify-center pl-8 pr-6 py-8 transition-opacity sm:pl-14 sm:pr-10 lg:absolute lg:inset-0 lg:pl-16 lg:pr-10 ${
                     isActive
-                      ? 'translate-y-0 opacity-100 delay-100'
-                      : 'pointer-events-none hidden translate-y-3 opacity-0 lg:flex'
+                      ? 'opacity-100 duration-500'
+                      : 'pointer-events-none hidden opacity-0 duration-200 lg:flex'
                   }`}
                 >
                   <div className="w-full max-w-full lg:w-[440px] xl:w-[500px]">
                     {/* Brand Mark + Two-Tone Heading */}
-                    <div className="flex items-center gap-3">
+                    <div
+                      className={`flex items-center gap-3 transition-[opacity,transform] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        isActive
+                          ? 'translate-y-0 opacity-100 delay-150 duration-1000'
+                          : 'translate-y-4 opacity-0 delay-0 duration-200'
+                      }`}
+                    >
                       <VoraMark className="h-7 w-7 shrink-0 text-brand-red sm:h-8 sm:w-8" />
                       <h3 className="text-xl font-extrabold tracking-tight sm:text-2xl lg:text-[26px]">
                         <span className="text-brand-grey-dark">
@@ -212,32 +299,52 @@ export default function ProductsSection() {
                       </h3>
                     </div>
 
-                    {/* Description */}
-                    <p className="mt-4 max-w-xl font-sans text-sm leading-relaxed text-brand-grey sm:text-base">
-                      {product.description}
-                    </p>
+                    {/* Indented Content Below Heading */}
+                    <div className="pl-3 sm:pl-3">
+                      {/* Description */}
+                      <p
+                        className={`mt-4 max-w-xl font-sans text-sm leading-relaxed text-brand-grey transition-[opacity,transform] ease-[cubic-bezier(0.22,1,0.36,1)] sm:text-base ${
+                          isActive
+                            ? 'translate-y-0 opacity-100 delay-300 duration-1000'
+                            : 'translate-y-5 opacity-0 delay-0 duration-200'
+                        }`}
+                      >
+                        {product.description}
+                      </p>
 
-                    {/* Concise Feature Points */}
-                    <ul className="mt-4 space-y-2">
-                      {product.features.map((feature) => (
-                        <li
-                          key={feature}
-                          className="flex items-start gap-2.5 font-sans text-xs leading-snug font-medium text-brand-grey-dark sm:text-sm"
-                        >
-                          <span
-                            aria-hidden="true"
-                            className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-red"
-                          />
-                          <span>{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
+                      {/* Concise Feature Points */}
+                      <ul className="mt-5 space-y-3">
+                        {product.features.map((feature) => (
+                          <li
+                            key={feature}
+                            data-product-feature={
+                              isActive ? 'active' : 'inactive'
+                            }
+                            className={`flex items-start gap-2.5 font-sans text-xs leading-snug font-medium text-brand-grey-dark sm:text-sm ${
+                              isActive ? 'opacity-100' : 'opacity-0'
+                            }`}
+                          >
+                            <span
+                              aria-hidden="true"
+                              className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-red"
+                            />
+                            <span>{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
 
-                    {/* Read More Button */}
-                    <div className="mt-5">
-                      <ArrowFillButton href="#contact" size="sm">
-                        Read More
-                      </ArrowFillButton>
+                      {/* Read More Button */}
+                      <div
+                        className={`mt-7 transition-[opacity,transform] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          isActive
+                            ? 'translate-y-0 opacity-100 delay-[700ms] duration-1000'
+                            : 'translate-y-4 opacity-0 delay-0 duration-200'
+                        }`}
+                      >
+                        <ArrowFillButton href="#contact" size="sm">
+                          Read More
+                        </ArrowFillButton>
+                      </div>
                     </div>
                   </div>
                 </div>

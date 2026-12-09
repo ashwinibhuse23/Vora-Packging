@@ -67,7 +67,7 @@ export default function CertificationSection() {
     <section
       ref={sectionRef}
       id="certifications"
-      className="relative isolate mt-8 flex min-h-[340px] items-center overflow-hidden border-t border-brand-grey-border/70 bg-brand-white py-12 sm:mt-10 sm:min-h-[380px] sm:py-14 lg:mt-12 lg:min-h-[420px] lg:py-16"
+      className="relative isolate mt-8 flex min-h-[340px] items-center overflow-hidden border-t border-brand-grey-border/70 bg-brand-white py-12 sm:mt-10 sm:min-h-[380px] sm:py-14 lg:mt-10 lg:min-h-[420px] lg:py-16"
     >
       {/* Full-Bleed Background Image */}
       <img
@@ -96,7 +96,7 @@ export default function CertificationSection() {
               className="hidden w-[1.5px] shrink-0 bg-gradient-to-b from-transparent via-brand-red/80 to-transparent lg:block"
             />
 
-            <div className="max-w-xl">
+            <div className="max-w-xl pl-2 sm:pl-3 lg:pl-5">
               <h2 className="-translate-y-1.5 text-3xl font-extrabold tracking-tight uppercase sm:text-4xl lg:text-[2.35rem] lg:leading-[1.15]">
                 <span >Certified Quality</span>{' '}
                 <span className="text-brand-grey-dark">For</span>

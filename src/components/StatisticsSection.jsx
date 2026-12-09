@@ -42,7 +42,7 @@ function StatIcon({ type }) {
     case 'calendar':
       return (
         <svg
-          className="h-8 w-8 text-brand-red"
+          className="h-8 w-8 text-white"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -59,7 +59,7 @@ function StatIcon({ type }) {
     case 'award':
       return (
         <svg
-          className="h-8 w-8 text-brand-red"
+          className="h-8 w-8 text-white"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -76,7 +76,7 @@ function StatIcon({ type }) {
     case 'document':
       return (
         <svg
-          className="h-8 w-8 text-brand-red"
+          className="h-8 w-8 text-white"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -94,7 +94,7 @@ function StatIcon({ type }) {
     default:
       return (
         <svg
-          className="h-8 w-8 text-brand-red"
+          className="h-8 w-8 text-white"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -127,15 +127,7 @@ export default function StatisticsSection() {
         },
       })
 
-      // 1. Subtle bottom red ribbon glide-in
-      tl.fromTo(
-        '[data-stat-ribbon]',
-        { y: 36, opacity: 0 },
-        { y: 0, opacity: 1, duration: 1.8, ease: 'expo.out' },
-        0,
-      )
-
-      // 2. Circular icon badges pop-in with soft blur settle
+      // 1. Circular icon badges pop-in with soft blur settle
       tl.fromTo(
         '[data-stat-badge]',
         { scale: 0.65, y: 26, opacity: 0, filter: 'blur(6px)' },
@@ -234,26 +226,6 @@ export default function StatisticsSection() {
       id="statistics"
       className="relative overflow-hidden border-y border-brand-grey-border/70 bg-gradient-to-b from-slate-50 via-white to-slate-100/70 py-5 sm:py-6"
     >
-      {/* Subtle Curved Bottom Red Ribbon Accent */}
-      <svg
-        data-stat-ribbon
-        viewBox="0 0 1440 90"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-14 w-full sm:h-16"
-      >
-        <path
-          d="M0,24 C280,82 580,88 920,64 C1180,46 1340,24 1440,12 L1440,90 L0,90 Z"
-          fill="#dc2626"
-          fillOpacity="0.09"
-        />
-        <path
-          d="M0,56 C240,92 520,90 880,74 C1160,60 1340,44 1440,34 L1440,90 L0,90 Z"
-          fill="#dc2626"
-          fillOpacity="0.85"
-        />
-      </svg>
-
       <div className="relative z-10 mx-auto max-w-7xl px-4 pb-1 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
           {stats.map((stat, idx) => (
@@ -313,8 +285,8 @@ export default function StatisticsSection() {
                   />
                 </svg>
 
-                {/* Inner Frosted White Circle */}
-                <div className="flex h-[62px] w-[62px] items-center justify-center rounded-full border border-white bg-gradient-to-b from-white via-slate-50 to-slate-100 shadow-[0_10px_24px_rgba(15,23,42,0.1)] transition-transform duration-300 group-hover:scale-105">
+                {/* Inner Brand Red Circle */}
+                <div className="flex h-[62px] w-[62px] items-center justify-center rounded-full border border-brand-red-dark/20 bg-gradient-to-br from-brand-red via-brand-red to-brand-red-dark shadow-[0_10px_24px_rgba(220,38,38,0.28)] transition-transform duration-300 group-hover:scale-105">
                   <StatIcon type={stat.icon} />
                 </div>
               </div>
@@ -330,7 +302,7 @@ export default function StatisticsSection() {
                       'data-suffix': stat.suffix,
                     }
                     : {})}
-                  className="mt-3 text-2xl font-extrabold tracking-tight text-brand-red sm:text-[1.75rem]"
+                  className="mt-3 text-2xl font-bold tracking-tight text-brand-red sm:text-[1.75rem]"
                 >
                   {stat.value}
                 </p>

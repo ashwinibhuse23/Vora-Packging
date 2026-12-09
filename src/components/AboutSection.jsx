@@ -71,7 +71,7 @@ export default function AboutSection() {
     <section
       ref={sectionRef}
       id="about"
-      className="relative isolate flex min-h-[360px] w-full items-center overflow-hidden sm:min-h-[400px] lg:min-h-[440px]"
+      className="relative isolate mt-6 flex min-h-[400px] w-full items-center overflow-hidden sm:mt-8 sm:min-h-[450px] lg:mt-10 lg:min-h-[500px]"
     >
       {/* Full-Width Background Image */}
       <img
@@ -88,12 +88,12 @@ export default function AboutSection() {
       />
 
       {/* Content Grid */}
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-12">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-16">
         {/* Left Spacer to keep facility visible */}
         <div className="hidden lg:col-span-2 lg:block" />
 
         {/* Center Heading */}
-        <div className="lg:col-span-5 lg:-translate-y-24 lg:pl-41">
+        <div className="lg:col-span-5 lg:-translate-y-30 lg:pl-41">
           <h2 className="text-4xl font-extrabold tracking-tight text-brand-white uppercase sm:text-5xl lg:whitespace-nowrap lg:text-[2.55rem] lg:leading-[1.12]">
             <span className="block overflow-hidden">
               <span ref={line1Ref} className="inline-block">
@@ -114,7 +114,7 @@ export default function AboutSection() {
         {/* Right Description + About Us CTA */}
         <div
           ref={rightColRef}
-          className="lg:col-span-5 lg:border-l lg:border -brand-white/20 lg:pl-8"
+          className="py-2 sm:py-3 lg:col-span-5 lg:border-l lg:border-brand-white/20 lg:pl-8"
         >
           <p className="text-sm leading-relaxed text-brand-grey-light/90 sm:text-base">
             At Vora Packaging Pvt. Ltd., an{' '}
@@ -134,7 +134,7 @@ export default function AboutSection() {
             </span>
           </p>
 
-          <div ref={ctaRef} className="mt-6">
+          <div ref={ctaRef} className="mt-7">
             <ArrowFillButton href="#about-us" variant="outline">
               About Us
             </ArrowFillButton>

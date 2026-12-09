@@ -262,7 +262,7 @@ export default function AttainmentsSection() {
     <section
       ref={sectionRef}
       id="attainments"
-      className="relative mt-8 overflow-hidden border-t border-white/10 bg-slate-950 py-10 sm:mt-10 sm:py-12 lg:mt-12 lg:py-14"
+      className="relative mt-4 overflow-hidden border-t border-white/10 bg-slate-950 py-10 sm:mt-5 sm:py-12 lg:mt-6 lg:py-14"
     >
       {/* Subtle Dark Theme Ambient Glows */}
       <div
