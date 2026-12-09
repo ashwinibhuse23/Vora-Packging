@@ -119,56 +119,42 @@ export default function LeadershipSection() {
     <section
       ref={sectionRef}
       id="leadership"
-      className="relative isolate overflow-hidden border-t border-brand-grey-border/70 bg-brand-white pt-8 pb-10 sm:pt-10 sm:pb-12 lg:pt-12 lg:pb-14"
+      className="relative isolate overflow-hidden border-t border-white/10 bg-slate-950 pt-8 pb-10 sm:pt-10 sm:pb-12 lg:pt-12 lg:pb-14"
     >
       {/* Full-Bleed Industrial Background Image */}
       <img
         src="/About/leadership/back.png"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-right opacity-85"
+        className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-right opacity-25"
       />
 
-      {/* Soft Left-to-Right White Readability Scrim */}
+      {/* Dark Atmospheric Readability Gradient & Ambient Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-white/95 via-white/75 to-white/25"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-slate-950/45"
       />
-
-      {/* Top-Left Subtle Red Wave Accent */}
-      <svg
-        viewBox="0 0 360 180"
+      <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 -z-10 h-28 w-44 sm:h-36 sm:w-56"
-      >
-        <path
-          d="M0,0 L280,0 C190,32 105,86 0,165 Z"
-          fill="#dc2626"
-          fillOpacity="0.16"
-        />
-        <path
-          d="M0,0 L195,0 C125,28 65,68 0,120 Z"
-          fill="#dc2626"
-          fillOpacity="0.88"
-        />
-      </svg>
+        className="pointer-events-none absolute -top-24 right-1/4 -z-10 h-72 w-72 rounded-full bg-brand-red/12 blur-3xl"
+      />
 
       {/* Bottom Curved Red Wave Ribbon */}
       <svg
         viewBox="0 0 1440 120"
         preserveAspectRatio="none"
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 bottom-0 left-0 -z-10 h-14 w-full sm:h-20"
+        className="pointer-events-none absolute right-0 bottom-0 left-0 -z-10 h-10 w-full sm:h-14"
       >
         <path
           d="M0,24 C260,104 640,115 980,84 C1210,63 1350,26 1440,6 L1440,120 L0,120 Z"
-          fill="#fecaca"
-          fillOpacity="0.45"
+          fill="#ef4444"
+          fillOpacity="0.12"
         />
         <path
           d="M0,52 C320,118 720,115 1100,78 C1270,62 1370,38 1440,22 L1440,120 L0,120 Z"
           fill="#dc2626"
-          fillOpacity="0.92"
+          fillOpacity="0.58"
         />
       </svg>
 
@@ -178,7 +164,7 @@ export default function LeadershipSection() {
           <div className="inline-block">
             <SectionTag>Our Leadership</SectionTag>
           </div>
-          <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight text-brand-grey-dark sm:text-3xl lg:text-4xl">
+          <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
             The Vision Behind{' '}
             <span className="text-brand-red">Vora Seal Packaging</span>
           </h2>
@@ -200,7 +186,7 @@ export default function LeadershipSection() {
             <img
               src="/About/leadership/vora.png"
               alt="Mr. Pankaj Vora — Founder & Chairman of Vora Seal Packaging"
-              className="relative z-10 h-[270px] w-auto object-contain object-bottom drop-shadow-[0_16px_28px_rgba(15,23,42,0.22)] sm:h-[310px] lg:h-[340px]"
+              className="relative z-10 h-[270px] w-auto object-contain object-bottom drop-shadow-[0_18px_36px_rgba(0,0,0,0.65)] sm:h-[310px] lg:h-[340px]"
             />
           </div>
 
@@ -209,10 +195,10 @@ export default function LeadershipSection() {
             data-leader-card
             className="relative z-10 lg:col-span-7 lg:-ml-10"
           >
-            <div className="rounded-3xl border border-brand-red/70 bg-white/95 p-6 shadow-[0_20px_50px_rgba(15,23,42,0.1)] backdrop-blur-sm sm:p-7 lg:max-w-[580px] lg:py-8 lg:pr-9 lg:pl-16">
+            <div className="rounded-3xl border border-white/15 bg-gradient-to-b from-slate-900/95 via-slate-900/85 to-slate-950/95 p-6 shadow-[0_24px_60px_rgba(0,0,0,0.55)] backdrop-blur-md sm:p-7 lg:max-w-[580px] lg:py-8 lg:pr-9 lg:pl-16">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-6">
                 {/* Left Packaging Seal Icon + Vertical Divider */}
-                <div className="flex items-center gap-4 sm:flex-col sm:items-center sm:border-r sm:border-brand-grey-border sm:pr-6 sm:pt-1">
+                <div className="flex items-center gap-4 sm:flex-col sm:items-center sm:border-r sm:border-white/15 sm:pr-6 sm:pt-1">
                   <PackagingSealIcon
                     size={48}
                     className="h-11 w-11 shrink-0 sm:h-12 sm:w-12"
@@ -221,7 +207,7 @@ export default function LeadershipSection() {
 
                 {/* Name, Role & Bio */}
                 <div className="flex-1">
-                  <h3 className="text-2xl font-extrabold tracking-tight text-brand-grey-dark sm:text-3xl lg:text-[2.1rem]">
+                  <h3 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-[2.1rem]">
                     Mr. Pankaj Vora
                   </h3>
                   <p className="mt-1 text-base font-bold text-brand-red sm:text-lg">
@@ -231,7 +217,7 @@ export default function LeadershipSection() {
                     aria-hidden="true"
                     className="mt-3 block h-1 w-14 rounded-full bg-brand-red"
                   />
-                  <p className="mt-4 font-sans text-sm leading-relaxed text-brand-grey-dark/85 sm:text-base">
+                  <p className="mt-4 font-sans text-sm leading-relaxed text-slate-300 sm:text-base">
                     The visionary behind Vora Seal Packaging, Mr. Pankaj Vora has
                     been instrumental in shaping the company’s growth, with a
                     strong focus on innovation, quality and long-term customer

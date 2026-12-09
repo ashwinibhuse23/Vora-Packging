@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Helmet } from '@dr.pogodin/react-helmet'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import SectionTag from '../components/SectionTag'
@@ -479,6 +480,24 @@ export default function AboutUsPage() {
 
   return (
     <main ref={pageRef} id="about-us" className="bg-brand-white">
+      <Helmet>
+        <title>About Us | Vora Seal Packaging</title>
+        <meta
+          name="description"
+          content="Discover Vora Seal Packaging — pioneering EPE cap seals and induction sealing liners since 1990. Explore our core values, quality assurance, journey milestones, and leadership."
+        />
+        <meta
+          name="keywords"
+          content="About Vora Seal Packaging, Mr. Pankaj Vora, closure sealing legacy, ISO 22000:2018, Kaizen, TQM, India Star Merit Award"
+        />
+        <meta property="og:site_name" content="Vora Seal Packaging" />
+        <meta property="og:title" content="About Us | Vora Seal Packaging" />
+        <meta
+          property="og:description"
+          content="Pioneering closure sealing solutions since 1990 with ISO 22000:2018 quality compliance, US FDA DMF registration, and continuous innovation."
+        />
+        <meta property="og:type" content="website" />
+      </Helmet>
       {/* Hero Banner (PageHeader Design) */}
       <section
         ref={heroRef}
@@ -698,7 +717,7 @@ export default function AboutUsPage() {
           </div>
 
           {/* Centered 2x2 Light Value Cards */}
-          <div className="mx-auto mt-8 grid max-w-[840px] gap-5 sm:grid-cols-2 lg:gap-6">
+          <div className="mx-auto mt-8 grid max-w-[920px] gap-5 sm:grid-cols-2 lg:gap-6">
             {values.map((val, idx) => (
               <div
                 key={idx}
