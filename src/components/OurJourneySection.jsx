@@ -31,92 +31,91 @@ const milestones = [
     alt: 'Aluminium foil induction heat seal liner manufacturing plant',
   },
   {
-    year: '1995',
-    title: 'Indigenous IHS & ISO Accreditation',
-    description:
-      'Successfully transitioned from Freon gas to CO2 gas foaming technology with aid from UNESCO. ',
-    image: '/home/industry.png',
-    alt: 'Aluminium foil induction heat seal liner manufacturing plant',
-  },
+  year: '1995',
+  title: 'Easy Squeeze Cosmetic Tube Manufacturing',
+  description:
+    'Expanded into manufacturing Easy Squeeze Tubes for cosmetics, First in India',
+  image: '/About/jounery/1995.png',
+  alt: 'Easy squeeze cosmetic tube manufacturing and industrial production line',
+},
   {
-    year: '2003',
-    title: 'US FDA DMF & Cleanroom Line',
-    description:
-      'Commissioned dedicated cleanroom manufacturing and achieved US FDA Drug Master File (DMF) registration to support regulated global pharmaceutical exports.',
-    image: '/About/why2.png',
-    alt: 'Cleanroom pharmaceutical liner production line',
-  },
+  year: '2003',
+  title: 'Strategic Divestment of Tube Division',
+  description:
+    'Divested Tube division to a European Investment Banking Group',
+  image: '/About/jounery/2003.png',
+  alt: 'Cosmetic tube manufacturing division and European industrial business transition',
+},
   {
     year: '2007',
     title: 'ISO 22000:2018 & Global Reach',
     description:
-      'Upgraded food-safety and hygiene management systems to ISO 22000:2018, expanding exports to 25+ countries with custom-printed tamper-evident closures.',
-    image: '/home/Foil Liners and Sealed Glass Jar.png',
+      'Introduced Aluminium Foil Induction Heat Seal Cap Liners to broaden product range. ',      
+    image: '/About/jounery/2007.png',
     alt: 'Food-grade foil liners and sealed glass jar packaging',
   },
   {
-    year: '2009',
-    title: 'Trusted Global Sealing Partner',
-    description:
-      'Delivering billions of induction, non-induction, and specialty laminated liners annually with automated inspection, R&D innovation, and 100+ industrial partners.',
-    image: '/home/Cobalt Bottle and Silver Heat Seal Liners.png',
-    alt: 'Modern induction heat seal liners and cobalt bottle closure',
-  },
+  year: '2009',
+  title: 'Indigenous Manufacturing & Global Expansion',
+  description:
+    'Established plant for Aluminium Foil IHS Cap Liners with indigenous technology, leading to international exports. We doubled production with cutting-edge BOEPE technology for EPE Cap Seals and achieved ISO 9000-2008 quality accreditation.',
+  image: '/About/jounery/2009.png',
+  alt: 'Aluminium foil induction heat seal cap liners and EPE cap seal manufacturing with advanced indigenous technology',
+},
   {
-    year: '2010',
-    title: 'Indigenous IHS & ISO Accreditation',
-    description:
-      'Successfully transitioned from Freon gas to CO2 gas foaming technology with aid from UNESCO. ',
-    image: '/home/industry.png',
-    alt: 'Aluminium foil induction heat seal liner manufacturing plant',
-  },
+  year: '2010',
+  title: 'Advanced EPE Manufacturing & Global Recognition',
+  description:
+    'Installed state-of-the-art EPE Cap Seal extrusion line, aligning with global quality standards. We Proudly exhibited our products at Rosupack Moscow, getting a huge response.',
+  image: '/About/jounery/2010.png',
+  alt: 'Advanced EPE cap seal extrusion manufacturing line and packaging products showcased at Rosupack Moscow',
+},
   {
     year: '2011',
-    title: 'Indigenous IHS & ISO Accreditation',
+    title: 'Global Product Showcase & US Export Readiness',
     description:
-      'Successfully transitioned from Freon gas to CO2 gas foaming technology with aid from UNESCO. ',
-    image: '/home/industry.png',
-    alt: 'Aluminium foil induction heat seal liner manufacturing plant',
+      'We showcased new products at the Interpack Exhibition 2011, generating significant interst, and initiated a process to obtain Drug Manufacturing File Nos. (DMF) for export to the USA. ',
+    image: '/About/jounery/2011.png',
+    alt: 'Packaging products showcased at Interpack Exhibition 2011, highlighting innovation and preparation for US pharmaceutical exports through Drug Master File (DMF) registration.',
   },
   {
     year: '2012-13',
-    title: 'Indigenous IHS & ISO Accreditation',
+    title: 'European Technology Investment & Global Expansion',
     description:
-      'Successfully transitioned from Freon gas to CO2 gas foaming technology with aid from UNESCO. ',
-    image: '/home/industry.png',
-    alt: 'Aluminium foil induction heat seal liner manufacturing plant',
+      'Planned import of equipment from Europe to enhance capacity and product quality, aiming for Global expansion ',
+    image: '/About/jounery/2012-13.png',
+    alt: 'Advanced European manufacturing equipment planned for installation to increase production capacity, improve product quality, and support global expansion.',
   },
   {
     year: '2013-14',
-    title: 'Indigenous IHS & ISO Accreditation',
-    description:
-      'Successfully transitioned from Freon gas to CO2 gas foaming technology with aid from UNESCO. ',
-    image: '/home/industry.png',
-    alt: 'Aluminium foil induction heat seal liner manufacturing plant',
+    title: 'ISO 22000 Certification & Global Market Recognition',
+    description:'The Company received ISO 22000:2005 accreditation & also got all its products namely expanded polyethylene cap liners registered with DMF / US FDA. The company also exhibited its products at the Interpack 2014 Dusseldorf & received an overwhelming response & many new customers. The company is now a member of SEDEX.',
+    image: '/About/jounery/2013-14.png',
+    alt: 'Expanded polyethylene cap liners registered with DMF and US FDA, showcased at Interpack 2014 in Düsseldorf, following ISO 22000:2005 accreditation and SEDEX membership.',
   },
   {
     year: '2017',
-    title: 'Indigenous IHS & ISO Accreditation',
+    title: 'Membrane Separation Induction Seal Innovation',
     description:
-      'Successfully transitioned from Freon gas to CO2 gas foaming technology with aid from UNESCO. ',
-    image: '/home/industry.png',
-    alt: 'Aluminium foil induction heat seal liner manufacturing plant',
+      'Successful Development of Membrane Separation Induction Seals for Coffee Jars & Pharmaceutical & Food Containers.',
+    image: '/About/jounery/2017.png',
+    alt: 'Membrane separation induction seals developed for coffee jars, pharmaceutical containers, and food packaging applications.',
   },
   {
     year: '2018',
-    title: 'Indigenous IHS & ISO Accreditation',
+    title: 'FSSC 22000 Accreditation & Advanced Induction Seal Development',
     description:
-      'Successfully transitioned from Freon gas to CO2 gas foaming technology with aid from UNESCO. ',
-    image: '/home/industry.png',
-    alt: 'Aluminium foil induction heat seal liner manufacturing plant',
+      'Successful Development of Lift Off seal Under Development of Vented Induction Seals for Agro Products. Accredited FSSC22000 & products registered with DMF since 2013. ',
+    image: '/About/jounery/2018.png',
+    alt: 'Lift-off seals developed alongside vented induction seals for agricultural products, supported by FSSC 22000 accreditation and DMF product registrations.',
   },
   {
     year: '2019',
-    title: 'Indigenous IHS & ISO Accreditation',
+    title: 'Advanced Tandem Extrusion & Lift-Off Seal Innovation',
     description:
-      'Successfully transitioned from Freon gas to CO2 gas foaming technology with aid from UNESCO. ',
-    image: '/home/industry.png',
-    alt: 'Aluminium foil induction heat seal liner manufacturing plant',
+      'The Company added another extrusion line to manufacture Coextruded Exapnded Polyethylene Foam with a complete internally designed Tandem Extrusion Line to produce a 1200mm width sheet with a 50% increased machine capacity. The company has also added a new induction seal product line called Lift Off Seals used Specially in dairy and food products, similar to the patented Lift & Peel manufactured by Selig Inc., USA. This product is under testing at Sligan Closures UK.',
+    image: '/About/jounery/2019.png',
+    alt: 'High-capacity tandem extrusion line producing 1200mm-wide co-extruded expanded polyethylene foam sheets, alongside the development of Lift-Off induction seals for dairy and food packaging.',
   },
 ]
 
@@ -126,6 +125,7 @@ export default function OurJourneySection() {
   const [activeIndex, setActiveIndex] = useState(0)
   const sectionRef = useRef(null)
   const contentRef = useRef(null)
+  const isFirstRender = useRef(true)
 
   const total = milestones.length
   const activeMilestone = milestones[activeIndex]
@@ -142,8 +142,6 @@ export default function OurJourneySection() {
     .slice(windowStart, windowStart + VISIBLE_WINDOW)
     .map((item, offset) => ({ ...item, idx: windowStart + offset }))
 
-  const progressPct = ((activeIndex + 1) / total) * 100
-
   const goPrev = () => setActiveIndex((prev) => (prev - 1 + total) % total)
   const goNext = () => setActiveIndex((prev) => (prev + 1) % total)
 
@@ -152,41 +150,150 @@ export default function OurJourneySection() {
     if (!sectionRef.current) return
 
     const ctx = gsap.context(() => {
-      gsap.from('[data-journey-enter]', {
-        y: 26,
-        opacity: 0,
-        duration: 0.9,
-        stagger: 0.14,
-        ease: 'power3.out',
-        clearProps: 'transform',
+      const tl = gsap.timeline({
+        defaults: { ease: 'power3.out' },
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'top 80%',
+          start: 'top 78%',
           once: true,
         },
       })
+
+      // 1. Background image appears first with a slow, smooth zoom-in
+      tl.fromTo(
+        '[data-journey-bg]',
+        { opacity: 0, scale: 0.96 },
+        {
+          opacity: 1,
+          duration: 1.1,
+          ease: 'power2.out',
+          force3D: true,
+        },
+        0,
+      )
+        .to(
+          '[data-journey-bg]',
+          {
+            scale: 1.05,
+            duration: 3.0,
+            ease: 'power1.out',
+            force3D: true,
+          },
+          0,
+        )
+        // 2. After background image appears, text enters slowly and smoothly (GPU-only)
+        .fromTo(
+          '[data-journey-tag]',
+          { x: -24, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 1.2,
+            force3D: true,
+            clearProps: 'transform',
+          },
+          0.85,
+        )
+        .fromTo(
+          '[data-journey-rail-item]',
+          { y: 16, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 1.05,
+            stagger: 0.12,
+            force3D: true,
+            clearProps: 'transform',
+          },
+          1.0,
+        )
+        .fromTo(
+          '[data-journey-year]',
+          { y: 36, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 1.35,
+            ease: 'power3.out',
+            force3D: true,
+            clearProps: 'transform',
+          },
+          1.1,
+        )
+        .fromTo(
+          ['[data-journey-title]', '[data-journey-desc]', '[data-journey-next]'],
+          { y: 24, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 1.25,
+            stagger: 0.2,
+            ease: 'power2.out',
+            force3D: true,
+            clearProps: 'transform',
+          },
+          1.3,
+        )
+        .fromTo(
+          '[data-journey-dot]',
+          { scale: 0.4, opacity: 0 },
+          {
+            scale: 1,
+            opacity: 1,
+            duration: 0.8,
+            stagger: 0.05,
+            ease: 'back.out(1.7)',
+            force3D: true,
+            clearProps: 'transform',
+          },
+          1.6,
+        )
     }, sectionRef)
 
     return () => ctx.revert()
   }, [])
 
   useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false
+      return
+    }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    if (!contentRef.current) return
+    if (!sectionRef.current) return
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        contentRef.current,
-        { y: 18, opacity: 0 },
+        '[data-journey-bg-img="active"]',
+        { scale: 0.98 },
+        {
+          scale: 1.07,
+          duration: 3.0,
+          ease: 'power1.out',
+          force3D: true,
+          overwrite: 'auto',
+        },
+      )
+
+      gsap.fromTo(
+        [
+          '[data-journey-year]',
+          '[data-journey-title]',
+          '[data-journey-desc]',
+          '[data-journey-next]',
+        ],
+        { y: 22, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.65,
-          ease: 'power3.out',
+          duration: 1.05,
+          stagger: 0.16,
+          delay: 0.35,
+          ease: 'power2.out',
+          force3D: true,
           clearProps: 'transform',
         },
       )
-    }, contentRef)
+    }, sectionRef)
 
     return () => ctx.revert()
   }, [activeIndex])
@@ -198,10 +305,15 @@ export default function OurJourneySection() {
       className="relative isolate flex min-h-[500px] items-center overflow-hidden bg-slate-950 py-10 sm:min-h-[540px] sm:py-12 lg:min-h-[560px] lg:py-14"
     >
       {/* Full-Bleed Cross-Fading Milestone Background Photography */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-20">
+      <div
+        data-journey-bg
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-20"
+      >
         {milestones.map((item, idx) => (
           <img
             key={item.year}
+            data-journey-bg-img={activeIndex === idx ? 'active' : 'inactive'}
             src={item.image}
             alt={item.alt}
             className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ease-out ${
@@ -224,17 +336,14 @@ export default function OurJourneySection() {
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col justify-between gap-8 px-4 sm:px-6 lg:px-8">
         {/* Top Row: Section Tag */}
         <div
-          data-journey-enter
+          data-journey-tag
           className="flex items-center justify-between gap-4"
         >
-          <SectionTag>Our Journey</SectionTag>
+          <SectionTag textClassName="text-sm sm:text-base">Our Journey</SectionTag>
         </div>
 
         {/* Center Stage: Left Vertical Year Rail + Active Milestone Content */}
-        <div
-          data-journey-enter
-          className="grid items-center gap-8 lg:grid-cols-[120px_1fr] lg:gap-14"
-        >
+        <div className="grid items-center gap-8 lg:grid-cols-[120px_1fr] lg:gap-14">
           {/* Left Vertical Year Rail (Desktop) */}
           <div className="hidden lg:flex lg:flex-col lg:items-center">
             <button
@@ -263,15 +372,19 @@ export default function OurJourneySection() {
               {visibleMilestones.map((item, pos) => {
                 const isActive = item.idx === activeIndex
                 return (
-                  <div key={item.year} className="flex flex-col items-center">
+                  <div
+                    key={item.year}
+                    data-journey-rail-item
+                    className="flex flex-col items-center"
+                  >
                     <button
                       type="button"
                       onClick={() => setActiveIndex(item.idx)}
                       aria-pressed={isActive}
                       className={`relative cursor-pointer px-2 py-1 text-center font-display transition-all duration-300 focus:outline-none ${
                         isActive
-                          ? 'text-lg font-extrabold tracking-tight text-brand-red'
-                          : 'text-sm font-semibold text-white/75 hover:text-white'
+                          ? 'text-xl font-extrabold tracking-tight text-brand-red'
+                          : 'text-base font-semibold text-white/75 hover:text-white'
                       }`}
                     >
                       {item.year}
@@ -334,27 +447,39 @@ export default function OurJourneySection() {
           </div>
 
           {/* Active Milestone Content */}
-          <div ref={contentRef} className="max-w-xl">
+          <div ref={contentRef} className="max-w-2xl">
             {/* Giant Hollow Outlined Year */}
-            <div className="font-display text-5xl leading-none font-extrabold tracking-tight text-transparent [-webkit-text-stroke:1.8px_#ef4444] sm:text-6xl lg:text-[4.5rem]">
-              {activeMilestone.year}
+            <div className="overflow-hidden">
+              <div
+                data-journey-year
+                className="font-display text-6xl leading-none font-extrabold tracking-tight text-transparent [-webkit-text-stroke:1.9px_#ef4444] sm:text-7xl lg:text-[5rem]"
+              >
+                {activeMilestone.year}
+              </div>
             </div>
 
             {/* Milestone Title */}
-            <h2 className="mt-3 text-xl font-bold tracking-tight text-white sm:text-2xl">
+            <h2
+              data-journey-title
+              className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-[1.65rem]"
+            >
               {activeMilestone.title}
             </h2>
 
             {/* Milestone Description */}
-            <p className="mt-2.5 whitespace-pre-line font-sans text-sm leading-relaxed text-slate-200 sm:text-base">
+            <p
+              data-journey-desc
+              className="mt-2.5 whitespace-pre-line font-sans text-base leading-relaxed text-slate-200 sm:text-[1.0625rem]"
+            >
               {activeMilestone.description}
             </p>
 
             {/* Next Milestone Action Link */}
             <button
               type="button"
+              data-journey-next
               onClick={goNext}
-              className="group mt-5 inline-flex cursor-pointer items-center gap-2.5 text-sm font-semibold text-brand-red transition-colors hover:text-white"
+              className="group mt-5 inline-flex cursor-pointer items-center gap-2.5 text-[15px] font-semibold text-brand-red transition-colors hover:text-white"
             >
               <svg
                 className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
@@ -377,54 +502,22 @@ export default function OurJourneySection() {
           </div>
         </div>
 
-        {/* Bottom Progress Indicator + Counter */}
-        <div
-          data-journey-enter
-          className="flex flex-wrap items-center justify-between gap-4 pt-2"
-        >
-          <div className="flex flex-col gap-2">
-            <span className="font-sans text-xs font-semibold tracking-wider text-white/80">
-              {activeIndex + 1} / {total}
-            </span>
-            <svg
-              viewBox="0 0 100 2"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-              className="h-[3px] w-56 sm:w-64"
-            >
-              <rect
-                x="0"
-                y="0"
-                width="100"
-                height="2"
-                fill="rgba(255,255,255,0.28)"
-              />
-              <rect
-                x="0"
-                y="0"
-                width={progressPct}
-                height="2"
-                fill="#ef4444"
-              />
-            </svg>
-          </div>
-
-          {/* All Years Quick Jump Pills (Desktop) */}
-          <div className="hidden flex-wrap items-center gap-1.5 lg:flex">
-            {milestones.map((item, idx) => (
-              <button
-                key={item.year}
-                type="button"
-                onClick={() => setActiveIndex(idx)}
-                aria-label={`Jump to ${item.year}`}
-                className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${
-                  activeIndex === idx
-                    ? 'w-6 bg-brand-red'
-                    : 'w-1.5 bg-white/30 hover:bg-white/60'
-                }`}
-              />
-            ))}
-          </div>
+        {/* Bottom Quick Jump Dots */}
+        <div className="hidden flex-wrap items-center justify-end gap-1.5 pt-2 lg:flex">
+          {milestones.map((item, idx) => (
+            <button
+              key={item.year}
+              type="button"
+              data-journey-dot
+              onClick={() => setActiveIndex(idx)}
+              aria-label={`Jump to ${item.year}`}
+              className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${
+                activeIndex === idx
+                  ? 'w-6 bg-brand-red'
+                  : 'w-1.5 bg-white/30 hover:bg-white/60'
+              }`}
+            />
+          ))}
         </div>
       </div>
     </section>

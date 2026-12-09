@@ -657,26 +657,32 @@ export default function AboutUsPage() {
         </div>
       </section>
 
-      {/* Our Values Section (Dark Theme) */}
+    
+     
+
+      <OurJourneySection />
+
+
+        {/* Our Values Section (Light Theme) */}
       <section
         id="our-values"
         ref={valuesRef}
-        className="relative isolate overflow-hidden border-t border-white/10 bg-slate-950 py-10 sm:py-12 lg:min-h-[560px] lg:py-12"
+        className="relative isolate overflow-hidden border-t border-brand-grey-border/70 bg-gradient-to-b from-slate-50 via-white to-slate-100/80 py-10 sm:py-12 lg:min-h-[560px] lg:py-12"
       >
-        {/* Background Image (valueback.png) + Dark Theme Overlay */}
+        {/* Background Image (valueback.png) + Light Theme Overlay */}
         <img
           src="/About/valueback.png"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-left-bottom opacity-20"
+          className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-left-bottom opacity-[0.07]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-slate-950/90 via-slate-950/80 to-slate-950/95"
+          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-white/90 via-white/75 to-white/95"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-20 left-1/3 -z-10 h-64 w-64 rounded-full bg-brand-red/12 blur-3xl"
+          className="pointer-events-none absolute -top-20 left-1/3 -z-10 h-64 w-64 rounded-full bg-brand-red/5 blur-3xl"
         />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -685,19 +691,19 @@ export default function AboutUsPage() {
             <div className="inline-block">
               <SectionTag>Our Values</SectionTag>
             </div>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-white uppercase sm:text-4xl lg:text-[2.5rem] lg:leading-[1.12]">
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-brand-grey-dark uppercase sm:text-4xl lg:text-[2.5rem] lg:leading-[1.12]">
               Building A Legacy Of{' '}
               <span className="text-brand-red">Reliability</span>
             </h2>
           </div>
 
-          {/* Centered 2x2 Dark Glass Value Cards */}
+          {/* Centered 2x2 Light Value Cards */}
           <div className="mx-auto mt-8 grid max-w-[840px] gap-5 sm:grid-cols-2 lg:gap-6">
             {values.map((val, idx) => (
               <div
                 key={idx}
                 data-value-item
-                className="group relative overflow-hidden rounded-tl-3xl rounded-tr-xl rounded-br-3xl rounded-bl-xl border border-white/15 bg-gradient-to-b from-slate-900/90 via-slate-900/80 to-slate-950/95 p-6 shadow-[0_14px_34px_rgba(0,0,0,0.45)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-brand-red/45 hover:shadow-[0_18px_40px_rgba(220,38,38,0.2)]"
+                className="group relative overflow-hidden rounded-tl-3xl rounded-tr-xl rounded-br-3xl rounded-bl-xl border border-slate-200/90 bg-white/95 p-6 shadow-[0_14px_34px_rgba(15,23,42,0.07)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-brand-red/40 hover:shadow-[0_18px_40px_rgba(220,38,38,0.12)]"
               >
                 {/* Bottom-Right Red Curved Corner Accent */}
                 <svg
@@ -718,15 +724,15 @@ export default function AboutUsPage() {
                   </div>
                   <span
                     aria-hidden="true"
-                    className="h-11 w-px shrink-0 bg-white/20"
+                    className="h-11 w-px shrink-0 bg-slate-200"
                   />
-                  <h3 className="text-lg font-extrabold leading-tight text-white sm:text-[1.18rem]">
+                  <h3 className="text-lg font-extrabold leading-tight text-brand-grey-dark sm:text-[1.18rem]">
                     {val.title}
                   </h3>
                 </div>
 
                 {/* Description */}
-                <p className="relative z-10 mt-4 pr-3 text-sm leading-relaxed text-slate-300">
+                <p className="relative z-10 mt-4 pr-3 text-sm leading-relaxed text-brand-grey">
                   {val.description}
                 </p>
               </div>
@@ -734,11 +740,10 @@ export default function AboutUsPage() {
           </div>
         </div>
       </section>
-
-     
-
-      <OurJourneySection />
       <LeadershipSection />
+
+      
+
     </main>
   )
 }
