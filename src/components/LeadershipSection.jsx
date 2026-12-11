@@ -164,7 +164,7 @@ export default function LeadershipSection() {
           <div className="inline-block">
             <SectionTag>Our Leadership</SectionTag>
           </div>
-          <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
+          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white uppercase sm:text-4xl lg:leading-[1.15]">
             The Vision Behind{' '}
             <span className="text-brand-red">Vora Seal Packaging</span>
           </h2>
@@ -173,20 +173,43 @@ export default function LeadershipSection() {
 
         {/* Leader Portrait + Bio Card Showcase */}
         <div className="mx-auto mt-5 grid max-w-6xl items-center gap-6 lg:mt-7 lg:grid-cols-12 lg:gap-0">
-          {/* Left Column: Portrait over Bold Red Accent Shape */}
+          {/* Left Column: Portrait over Layered Red + Silver-White Skewed Backdrop */}
           <div
             data-leader-portrait
             className="relative z-20 mx-auto flex w-full max-w-[340px] items-end justify-center sm:max-w-[380px] lg:col-span-5 lg:max-w-none"
           >
-            {/* Rounded Skewed Red Backdrop Shape */}
+            {/* Outer Red Offset Skewed Frame */}
             <div
               aria-hidden="true"
-              className="absolute bottom-2 left-4 right-4 h-[74%] -skew-x-6 rounded-3xl bg-gradient-to-br from-brand-red via-brand-red to-brand-red-dark shadow-[0_18px_40px_rgba(220,38,38,0.28)] sm:left-6 sm:right-6"
+              className="absolute bottom-1 left-3 right-5 h-[74%] -skew-x-6 -translate-y-1.5 rounded-3xl bg-gradient-to-br from-brand-red via-brand-red to-brand-red-dark shadow-[0_20px_45px_rgba(220,38,38,0.35)] sm:left-5 sm:right-7"
             />
+            {/* Inner Silver-White Textured Skewed Card */}
+            <div
+              aria-hidden="true"
+              className="absolute bottom-2 left-5 right-3 h-[73%] -skew-x-6 overflow-hidden rounded-3xl border border-white/80 bg-gradient-to-br from-white via-slate-100 to-slate-200 shadow-[0_14px_34px_rgba(15,23,42,0.22)] sm:left-7 sm:right-5"
+            >
+              <svg
+                viewBox="0 0 400 260"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                className="h-full w-full opacity-75"
+              >
+                <path
+                  d="M0,180 C110,120 230,210 400,60 L400,260 L0,260 Z"
+                  fill="#e2e8f0"
+                  fillOpacity="0.55"
+                />
+                <path
+                  d="M0,130 C140,70 250,170 400,20 L400,95 C260,210 140,125 0,190 Z"
+                  fill="#ffffff"
+                  fillOpacity="0.85"
+                />
+              </svg>
+            </div>
             <img
               src="/About/leadership/vora.png"
               alt="Mr. Pankaj Vora — Founder & Chairman of Vora Seal Packaging"
-              className="relative z-10 h-[270px] w-auto object-contain object-bottom drop-shadow-[0_18px_36px_rgba(0,0,0,0.65)] sm:h-[310px] lg:h-[340px]"
+              className="relative z-10 h-[270px] w-auto -translate-y-3 object-contain object-bottom drop-shadow-[0_18px_36px_rgba(0,0,0,0.55)] sm:h-[310px] sm:-translate-y-2 lg:h-[340px]"
             />
           </div>
 
@@ -195,7 +218,7 @@ export default function LeadershipSection() {
             data-leader-card
             className="relative z-10 lg:col-span-7 lg:-ml-10"
           >
-            <div className="rounded-3xl border border-white/15 bg-gradient-to-b from-slate-900/95 via-slate-900/85 to-slate-950/95 p-6 shadow-[0_24px_60px_rgba(0,0,0,0.55)] backdrop-blur-md sm:p-7 lg:max-w-[580px] lg:py-8 lg:pr-9 lg:pl-16">
+            <div className="rounded-3xl border border-white/20 bg-gradient-to-b from-slate-800/70 via-slate-900/80 to-slate-950/90 p-6 shadow-[0_24px_60px_rgba(0,0,0,0.55)] backdrop-blur-md sm:p-7 lg:max-w-[580px] lg:py-8 lg:pr-9 lg:pl-16">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-6">
                 {/* Left Packaging Seal Icon + Vertical Divider */}
                 <div className="flex items-center gap-4 sm:flex-col sm:items-center sm:border-r sm:border-white/15 sm:pr-6 sm:pt-1">
@@ -207,12 +230,34 @@ export default function LeadershipSection() {
 
                 {/* Name, Role & Bio */}
                 <div className="flex-1">
-                  <h3 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-[2.1rem]">
-                    Mr. Pankaj Vora
-                  </h3>
-                  <p className="mt-1 text-base font-bold text-brand-red sm:text-lg">
-                    Founder &amp; Chairman
-                  </p>
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <h3 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-[2.1rem]">
+                        Mr. Pankaj Vora
+                      </h3>
+                      <p className="mt-1 text-base font-bold text-brand-red sm:text-lg">
+                        Founder &amp; Chairman
+                      </p>
+                    </div>
+
+                    <a
+                      href="https://www.linkedin.com/in/pankaj-vora-544625177/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Mr. Pankaj Vora on LinkedIn"
+                      title="Connect on LinkedIn"
+                      className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#0A66C2]/80 bg-[#0A66C2] text-white shadow-[0_8px_22px_rgba(10,102,194,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#004182] hover:shadow-[0_12px_28px_rgba(10,102,194,0.5)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A66C2]"
+                    >
+                      <svg
+                        className="h-6 w-6"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                      </svg>
+                    </a>
+                  </div>
                   <span
                     aria-hidden="true"
                     className="mt-3 block h-1 w-14 rounded-full bg-brand-red"

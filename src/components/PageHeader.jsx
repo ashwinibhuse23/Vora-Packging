@@ -2,9 +2,18 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import ArrowFillButton from './ArrowFillButton'
 
-export default function PageHeader() {
+export default function PageHeader({
+  id = 'home',
+  backgroundImage,
+  backgroundAlt = '',
+  titleLine1 = 'Your Reliable Partner in',
+  titleLine2 = 'Bottle Seal Solutions',
+  subtitle = 'Reliable closure solutions for food, pharma, personal care and more.',
+  ctaLabel = 'Explore Industries',
+  ctaHref = '#industries',
+}) {
   const sectionRef = useRef(null)
-  const videoRef = useRef(null)
+  const mediaRef = useRef(null)
   const line1Ref = useRef(null)
   const line2Ref = useRef(null)
   const subtitleRef = useRef(null)
@@ -16,10 +25,10 @@ export default function PageHeader() {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
 
-      // Subtle slow cinematic zoom-out on the background video
-      if (videoRef.current) {
+      // Subtle slow cinematic zoom-out on the background media
+      if (mediaRef.current) {
         tl.fromTo(
-          videoRef.current,
+          mediaRef.current,
           { scale: 1.08 },
           { scale: 1, duration: 2.6, ease: 'power2.out' },
           0,
@@ -49,12 +58,14 @@ export default function PageHeader() {
       )
 
       // Gentle upward scale-in for the CTA button
-      tl.fromTo(
-        ctaRef.current,
-        { y: 28, opacity: 0, scale: 0.92 },
-        { y: 0, opacity: 1, scale: 1, duration: 1.3 },
-        '-=0.95',
-      )
+      if (ctaRef.current) {
+        tl.fromTo(
+          ctaRef.current,
+          { y: 28, opacity: 0, scale: 0.92 },
+          { y: 0, opacity: 1, scale: 1, duration: 1.3 },
+          '-=0.95',
+        )
+      }
     }, sectionRef)
 
     return () => ctx.revert()
@@ -63,21 +74,30 @@ export default function PageHeader() {
   return (
     <section
       ref={sectionRef}
-      id="home"
+      id={id}
       className="relative isolate flex min-h-[480px] w-full items-center overflow-hidden bg-brand-white pt-16 sm:min-h-[540px] lg:min-h-[600px]"
     >
-      {/* Full-bleed Background Video */}
-      <video
-        ref={videoRef}
-        autoPlay
-        loop
-        muted
-        playsInline
-        aria-hidden="true"
-        className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
-      >
-        <source src="/herovideo.mp4" type="video/mp4" />
-      </video>
+      {/* Full-bleed Background Media (Image or Video) */}
+      {backgroundImage ? (
+        <img
+          ref={mediaRef}
+          src={backgroundImage}
+          alt={backgroundAlt}
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+        />
+      ) : (
+        <video
+          ref={mediaRef}
+          autoPlay
+          loop
+          muted
+          playsInline
+          aria-hidden="true"
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+        >
+          <source src="/herovideo.mp4" type="video/mp4" />
+        </video>
+      )}
 
       {/* Subtle Blackish Overlay for Text Readability */}
       <div
@@ -90,12 +110,12 @@ export default function PageHeader() {
           <h1 className="text-3xl font-extrabold tracking-tight text-brand-white uppercase sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
             <span className="block overflow-hidden">
               <span ref={line1Ref} className="inline-block">
-                Your Reliable Partner in
+                {titleLine1}
               </span>
             </span>
             <span className="block overflow-hidden">
               <span ref={line2Ref} className="inline-block">
-                Bottle Seal Solutions
+                {titleLine2}
               </span>
             </span>
           </h1>
@@ -104,14 +124,14 @@ export default function PageHeader() {
             ref={subtitleRef}
             className="mt-4 max-w-md text-base leading-relaxed text-brand-grey-light/90 sm:text-lg"
           >
-            Reliable closure solutions for food, pharma, personal care and more.
+            {subtitle}
           </p>
 
-          <div ref={ctaRef} className="mt-7">
-            <ArrowFillButton href="#industries">
-              Explore Industries
-            </ArrowFillButton>
-          </div>
+          {ctaLabel && (
+            <div ref={ctaRef} className="mt-7">
+              <ArrowFillButton href={ctaHref}>{ctaLabel}</ArrowFillButton>
+            </div>
+          )}
         </div>
       </div>
     </section>

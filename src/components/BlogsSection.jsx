@@ -12,7 +12,7 @@ const articles = [
     title: 'Why DMF Registration Matters for Pharmaceutical Bottle Seals',
     excerpt:
       'Understanding Drug Manufacturing File requirements for packaging materials that come in direct contact with pharmaceutical products.',
-    image: '/public/blog1.png',
+    image: '/public/insights/blog1.png',
   },
   {
     category: 'Sealing Technology',
@@ -20,7 +20,7 @@ const articles = [
     title: 'Induction Heat Seal vs. Non-Induction Liners: Choosing the Right Fit',
     excerpt:
       'A practical guide to selecting tamper-evident induction liners, EPE wads, and pressure-sensitive seals by container material.',
-    image: '/public/blog2.png',
+    image: '/public/insights/blog2.png',
   },
   {
     category: 'Sustainability',
@@ -28,7 +28,7 @@ const articles = [
     title: 'Transitioning to CO2 Gas Foaming in EPE Cap Liner Production',
     excerpt:
       'How replacing Freon with CO2 gas foaming improves environmental responsibility while maintaining consistent liner compressibility.',
-    image: '/public/blog3.png',
+    image: '/public/insights/blog3.png',
   },
 ]
 

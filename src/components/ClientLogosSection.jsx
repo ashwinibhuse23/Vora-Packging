@@ -9,6 +9,8 @@ const clientLogos = [
   { name: 'Heinz', src: '/logo/heinz.png' },
   { name: 'Nescafe', src: '/logo/nescafe.png' },
   { name: 'Himalaya', src: '/logo/Himalaya.png' },
+  {name :'Dabur', src :'/logo/Dabur.png'},
+  {name :'boost', src :'/logo/Boost.png'},
   {
     name: 'Bru',
     src: '/logo/Bru.png',

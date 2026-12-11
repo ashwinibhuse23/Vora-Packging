@@ -18,7 +18,7 @@ const productLinks = [
 export default function Footer() {
   return (
     <footer
-      id="contact"
+      id="footer"
       className="border-t border-brand-grey-border bg-brand-grey-light/60 text-brand-grey-dark"
     >
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">

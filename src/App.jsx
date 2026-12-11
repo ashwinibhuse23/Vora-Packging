@@ -7,6 +7,12 @@ import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
 import HomePage from './pages/HomePage'
 import AboutUsPage from './pages/AboutUsPage'
+import IndustriesPage from './pages/IndustriesPage'
+import ProductsPage from './pages/ProductsPage'
+import ResourcesPage from './pages/ResourcesPage'
+import ContactUsPage from './pages/ContactUsPage'
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage'
+import TermsPage from './pages/TermsPage'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -17,7 +23,16 @@ function App() {
     const onHashChange = () => {
       const nextHash = window.location.hash || '#home'
       setHash(nextHash)
-      if (nextHash === '#about-us' || nextHash === '#home') {
+      if (
+        nextHash === '#about-us' ||
+        nextHash === '#industries' ||
+        nextHash === '#products' ||
+        nextHash === '#resources' ||
+        nextHash === '#contact' ||
+        nextHash === '#privacy' ||
+        nextHash === '#terms' ||
+        nextHash === '#home'
+      ) {
         if (window.__lenis) {
           window.__lenis.scrollTo(0, { immediate: true })
         } else {
@@ -42,13 +57,28 @@ function App() {
   }, [])
 
   const isAboutPage = hash === '#about-us'
+  const isIndustriesPage = hash === '#industries'
+  const isProductsPage = hash === '#products'
+  const isResourcesPage =
+    hash === '#resources' || hash === '#insights' || hash === '#events'
+  const isContactPage = hash === '#contact'
+  const isPrivacyPage = hash === '#privacy'
+  const isTermsPage = hash === '#terms'
 
   useEffect(() => {
     const id = window.requestAnimationFrame(() => {
       ScrollTrigger.refresh()
     })
     return () => window.cancelAnimationFrame(id)
-  }, [isAboutPage])
+  }, [
+    isAboutPage,
+    isIndustriesPage,
+    isProductsPage,
+    isResourcesPage,
+    isContactPage,
+    isPrivacyPage,
+    isTermsPage,
+  ])
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
@@ -76,8 +106,24 @@ function App() {
 
   return (
     <div className="min-h-screen overflow-x-clip bg-brand-white text-brand-grey-dark">
-      <Navbar />
-      {isAboutPage ? <AboutUsPage /> : <HomePage />}
+      {!isPrivacyPage && !isTermsPage && <Navbar />}
+      {isAboutPage ? (
+        <AboutUsPage />
+      ) : isIndustriesPage ? (
+        <IndustriesPage />
+      ) : isProductsPage ? (
+        <ProductsPage />
+      ) : isResourcesPage ? (
+        <ResourcesPage />
+      ) : isContactPage ? (
+        <ContactUsPage />
+      ) : isPrivacyPage ? (
+        <PrivacyPolicyPage />
+      ) : isTermsPage ? (
+        <TermsPage />
+      ) : (
+        <HomePage />
+      )}
       <Footer />
       <ScrollToTop />
     </div>

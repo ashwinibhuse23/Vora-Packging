@@ -410,41 +410,179 @@ export default function AboutUsPage() {
       }
 
       if (valuesRef.current) {
-        gsap.fromTo(
-          valuesRef.current.querySelectorAll('[data-value-item]'),
-          { y: 24, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 1.0,
-            stagger: 0.12,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: valuesRef.current,
-              start: 'top 92%',
-              once: true,
-            },
+        const valuesTl = gsap.timeline({
+          defaults: { ease: 'power3.out' },
+          scrollTrigger: {
+            trigger: valuesRef.current,
+            start: 'top 80%',
+            once: true,
           },
-        )
+        })
+
+        const valueCards = valuesRef.current.querySelectorAll('[data-value-card]')
+
+        valuesTl
+          .fromTo(
+            valuesRef.current.querySelector('[data-values-tag]'),
+            { y: -16, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 1.1,
+              force3D: true,
+              clearProps: 'transform',
+            },
+            0.1,
+          )
+          .fromTo(
+            valuesRef.current.querySelector('[data-values-heading]'),
+            { y: 28, scale: 1.03, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 1.35,
+              force3D: true,
+              clearProps: 'transform',
+            },
+            '-=0.8',
+          )
+
+        valueCards.forEach((card, idx) => {
+          const fromX = idx % 2 === 0 ? -28 : 28
+          const cardStart = 0.4 + idx * 0.18
+
+          valuesTl
+            .fromTo(
+              card,
+              { x: fromX, y: 26, scale: 0.96, opacity: 0 },
+              {
+                x: 0,
+                y: 0,
+                scale: 1,
+                opacity: 1,
+                duration: 1.35,
+                force3D: true,
+                clearProps: 'transform',
+              },
+              cardStart,
+            )
+            .fromTo(
+              card.querySelector('[data-value-icon]'),
+              { scale: 0.72, opacity: 0 },
+              {
+                scale: 1,
+                opacity: 1,
+                duration: 0.95,
+                ease: 'back.out(1.6)',
+                force3D: true,
+                clearProps: 'transform',
+              },
+              cardStart + 0.2,
+            )
+            .fromTo(
+              card.querySelectorAll('[data-value-copy]'),
+              { y: 16, opacity: 0 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 1.0,
+                stagger: 0.12,
+                force3D: true,
+                clearProps: 'transform',
+              },
+              cardStart + 0.28,
+            )
+            .fromTo(
+              card.querySelector('[data-value-corner]'),
+              { x: 24, y: 24, opacity: 0 },
+              {
+                x: 0,
+                y: 0,
+                opacity: 1,
+                duration: 0.9,
+                force3D: true,
+                clearProps: 'transform',
+              },
+              cardStart + 0.35,
+            )
+        })
       }
 
       if (whyUsRef.current) {
-        gsap.fromTo(
-          whyUsRef.current.querySelectorAll('[data-why-item]'),
-          { y: 26, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 1.0,
-            stagger: 0.1,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: whyUsRef.current,
-              start: 'top 92%',
-              once: true,
-            },
+        const whyTl = gsap.timeline({
+          defaults: { ease: 'power3.out' },
+          scrollTrigger: {
+            trigger: whyUsRef.current,
+            start: 'top 82%',
+            once: true,
           },
-        )
+        })
+
+        whyTl
+          .fromTo(
+            whyUsRef.current.querySelector('[data-why-tag]'),
+            { x: -24, opacity: 0 },
+            {
+              x: 0,
+              opacity: 1,
+              duration: 1.2,
+              force3D: true,
+              clearProps: 'transform',
+            },
+            0.1,
+          )
+          .fromTo(
+            whyUsRef.current.querySelector('[data-why-heading]'),
+            { y: 28, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 1.4,
+              force3D: true,
+              clearProps: 'transform',
+            },
+            '-=0.85',
+          )
+          .fromTo(
+            whyUsRef.current.querySelectorAll('[data-why-para]'),
+            { y: 22, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 1.25,
+              stagger: 0.22,
+              force3D: true,
+              clearProps: 'transform',
+            },
+            '-=0.95',
+          )
+          .fromTo(
+            whyUsRef.current.querySelector('[data-why-cta]'),
+            { y: 18, scale: 0.94, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 1.15,
+              force3D: true,
+              clearProps: 'transform',
+            },
+            '-=0.85',
+          )
+          .fromTo(
+            whyUsRef.current.querySelector('[data-why-media]'),
+            { x: 36, scale: 0.96, opacity: 0 },
+            {
+              x: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 1.55,
+              force3D: true,
+              clearProps: 'transform',
+            },
+            0.25,
+          )
       }
 
       if (pillarsRef.current) {
@@ -560,22 +698,27 @@ export default function AboutUsPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Top Split Row: Content Left + Product Image Right */}
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            <div data-why-item className="lg:col-span-6">
-              <SectionTag>Why Choose Vora Packaging?</SectionTag>
-              <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-brand-grey-dark uppercase sm:text-3xl lg:whitespace-nowrap lg:text-[1.72rem] xl:text-[2.05rem]">
+            <div className="lg:col-span-6">
+              <div data-why-tag className="inline-block">
+                <SectionTag>Why Choose Vora Packaging?</SectionTag>
+              </div>
+              <h2
+                data-why-heading
+                className="mt-3 font-display text-2xl font-extrabold tracking-tight text-brand-grey-dark uppercase sm:text-3xl lg:whitespace-nowrap lg:text-[1.72rem] xl:text-[2.05rem]"
+              >
                 Quality Built Into{' '}
-                <span className="italic text-brand-red">Every Process.</span>
+                <span className="text-brand-red">Every Process.</span>
               </h2>
 
               <div className="mt-5 space-y-3.5 text-sm leading-relaxed text-brand-grey-dark/85 sm:text-base">
-                <p>
+                <p data-why-para>
                   At Vora Packaging, we believe consistent sealing starts with
                   consistent processes. Through continuous improvement, Kaizen
                   and TQM, we strengthen manufacturing practices, maintain
                   quality standards and deliver reliable closure sealing
                   solutions.
                 </p>
-                <p>
+                <p data-why-para>
                   With extensive experience across diverse industries  Food,
                   Cosmetics, Oil, Dairy, Agro and Pharma we focus on
                   precision, consistency and dependable sealing performance
@@ -583,14 +726,14 @@ export default function AboutUsPage() {
                 </p>
               </div>
 
-              <div className="mt-7">
+              <div data-why-cta className="mt-7 inline-block">
                 <ArrowFillButton href="#why-us-pillars" variant="solid">
                   Our Approach
                 </ArrowFillButton>
               </div>
             </div>
 
-            <div data-why-item className="lg:col-span-6">
+            <div data-why-media className="lg:col-span-6">
               <div className="group relative overflow-hidden rounded-tl-[48px] rounded-tr-2xl rounded-br-[36px] rounded-bl-2xl border border-slate-200/90 bg-white p-2 shadow-[0_20px_50px_rgba(15,23,42,0.12)]">
                 <div className="relative h-[295px] overflow-hidden rounded-tl-[40px] rounded-tr-xl rounded-br-[28px] rounded-bl-xl sm:h-[350px]">
                   {whySlides.map((slide, idx) => {
@@ -706,11 +849,14 @@ export default function AboutUsPage() {
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Centered Section Header */}
-          <div data-value-item className="mx-auto max-w-2xl text-center">
-            <div className="inline-block">
+          <div className="mx-auto max-w-2xl text-center">
+            <div data-values-tag className="inline-block">
               <SectionTag>Our Values</SectionTag>
             </div>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-brand-grey-dark uppercase sm:text-4xl lg:text-[2.5rem] lg:leading-[1.12]">
+            <h2
+              data-values-heading
+              className="mt-3 text-3xl font-extrabold tracking-tight text-brand-grey-dark uppercase sm:text-4xl lg:text-[2.5rem] lg:leading-[1.12]"
+            >
               Building A Legacy Of{' '}
               <span className="text-brand-red">Reliability</span>
             </h2>
@@ -721,11 +867,12 @@ export default function AboutUsPage() {
             {values.map((val, idx) => (
               <div
                 key={idx}
-                data-value-item
+                data-value-card
                 className="group relative overflow-hidden rounded-tl-3xl rounded-tr-xl rounded-br-3xl rounded-bl-xl border border-slate-200/90 bg-white/95 p-6 shadow-[0_14px_34px_rgba(15,23,42,0.07)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-brand-red/40 hover:shadow-[0_18px_40px_rgba(220,38,38,0.12)]"
               >
                 {/* Bottom-Right Red Curved Corner Accent */}
                 <svg
+                  data-value-corner
                   viewBox="0 0 64 64"
                   aria-hidden="true"
                   className="pointer-events-none absolute right-0 bottom-0 h-14 w-14"
@@ -738,20 +885,29 @@ export default function AboutUsPage() {
 
                 {/* Icon + Divider + Title */}
                 <div className="flex items-center gap-4">
-                  <div className="transition-transform duration-300 group-hover:scale-105">
+                  <div
+                    data-value-icon
+                    className="transition-transform duration-300 group-hover:scale-105"
+                  >
                     <ValueIcon type={val.icon} />
                   </div>
                   <span
                     aria-hidden="true"
                     className="h-11 w-px shrink-0 bg-slate-200"
                   />
-                  <h3 className="text-lg font-extrabold leading-tight text-brand-grey-dark sm:text-[1.18rem]">
+                  <h3
+                    data-value-copy
+                    className="text-lg font-extrabold leading-tight text-brand-grey-dark sm:text-[1.18rem]"
+                  >
                     {val.title}
                   </h3>
                 </div>
 
                 {/* Description */}
-                <p className="relative z-10 mt-4 pr-3 text-sm leading-relaxed text-brand-grey">
+                <p
+                  data-value-copy
+                  className="relative z-10 mt-4 pr-3 text-sm leading-relaxed text-brand-grey"
+                >
                   {val.description}
                 </p>
               </div>

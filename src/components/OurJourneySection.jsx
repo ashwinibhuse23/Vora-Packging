@@ -146,6 +146,13 @@ export default function OurJourneySection() {
   const goNext = () => setActiveIndex((prev) => (prev + 1) % total)
 
   useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setActiveIndex((prev) => (prev + 1) % total)
+    }, 4000)
+    return () => window.clearTimeout(timer)
+  }, [activeIndex, total])
+
+  useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     if (!sectionRef.current) return
 
@@ -337,9 +344,11 @@ export default function OurJourneySection() {
         {/* Top Row: Section Tag */}
         <div
           data-journey-tag
-          className="flex items-center justify-between gap-4"
+          className="flex items-center justify-between gap-4 pl-2 sm:pl-4 lg:pl-7"
         >
-          <SectionTag textClassName="text-sm sm:text-base">Our Journey</SectionTag>
+          <SectionTag textClassName="text-base font-bold sm:text-lg lg:text-xl">
+            Our Journey
+          </SectionTag>
         </div>
 
         {/* Center Stage: Left Vertical Year Rail + Active Milestone Content */}
@@ -350,7 +359,7 @@ export default function OurJourneySection() {
               type="button"
               onClick={goPrev}
               aria-label="Previous milestone"
-              className="mb-3 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-white/70 transition hover:bg-white/10 hover:text-white"
+              className="mb-4 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-white/70 transition hover:bg-white/10 hover:text-white"
             >
               <svg
                 className="h-4 w-4"
@@ -393,7 +402,7 @@ export default function OurJourneySection() {
                     {pos < visibleMilestones.length - 1 && (
                       <span
                         aria-hidden="true"
-                        className="my-1.5 h-5 w-px bg-white/30"
+                        className="my-2 h-6 w-px bg-white/30"
                       />
                     )}
                   </div>
@@ -405,7 +414,7 @@ export default function OurJourneySection() {
               type="button"
               onClick={goNext}
               aria-label="Next milestone"
-              className="mt-3 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-white/70 transition hover:bg-white/10 hover:text-white"
+              className="mt-4 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-white/70 transition hover:bg-white/10 hover:text-white"
             >
               <svg
                 className="h-4 w-4"
