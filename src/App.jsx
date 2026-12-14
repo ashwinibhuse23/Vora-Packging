@@ -11,6 +11,7 @@ import IndustriesPage from './pages/IndustriesPage'
 import ProductsPage from './pages/ProductsPage'
 import ResourcesPage from './pages/ResourcesPage'
 import ContactUsPage from './pages/ContactUsPage'
+import CareersPage from './pages/CareersPage'
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage'
 import TermsPage from './pages/TermsPage'
 
@@ -28,6 +29,7 @@ function App() {
         nextHash === '#industries' ||
         nextHash === '#products' ||
         nextHash === '#resources' ||
+        nextHash === '#careers' ||
         nextHash === '#contact' ||
         nextHash === '#privacy' ||
         nextHash === '#terms' ||
@@ -61,6 +63,7 @@ function App() {
   const isProductsPage = hash === '#products'
   const isResourcesPage =
     hash === '#resources' || hash === '#insights' || hash === '#events'
+  const isCareersPage = hash === '#careers'
   const isContactPage = hash === '#contact'
   const isPrivacyPage = hash === '#privacy'
   const isTermsPage = hash === '#terms'
@@ -75,6 +78,7 @@ function App() {
     isIndustriesPage,
     isProductsPage,
     isResourcesPage,
+    isCareersPage,
     isContactPage,
     isPrivacyPage,
     isTermsPage,
@@ -115,6 +119,8 @@ function App() {
         <ProductsPage />
       ) : isResourcesPage ? (
         <ResourcesPage />
+      ) : isCareersPage ? (
+        <CareersPage />
       ) : isContactPage ? (
         <ContactUsPage />
       ) : isPrivacyPage ? (

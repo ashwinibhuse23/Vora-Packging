@@ -159,7 +159,7 @@ export default function ProductsPage() {
       {/* Hero Banner */}
       <PageHeader
         id="products-hero"
-        backgroundImage="/home/Cobalt Bottle and Silver Heat Seal Liners.png"
+        backgroundImage="/product/producthero.png"
         backgroundAlt="Vora Seal Packaging closure sealing liners"
         titleLine1="Our Products"
         titleLine2="Engineered Sealing Liners"

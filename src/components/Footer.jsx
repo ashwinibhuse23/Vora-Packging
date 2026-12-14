@@ -5,6 +5,7 @@ const quickLinks = [
   { label: 'Products', href: '#products' },
   { label: 'Solutions', href: '#solutions' },
   { label: 'Industries', href: '#industries' },
+  { label: 'Careers', href: '#careers' },
   { label: 'About Us', href: '#about' },
 ]
 

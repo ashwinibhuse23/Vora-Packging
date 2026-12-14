@@ -99,6 +99,7 @@ export default function ContactUsPage() {
     message: '',
   })
   const [agreed, setAgreed] = useState(false)
+  const [newsletterAgreed, setNewsletterAgreed] = useState(false)
   const [submitted, setSubmitted] = useState(false)
 
   const handleChange = (e) => {
@@ -308,6 +309,7 @@ export default function ContactUsPage() {
                       onClick={() => {
                         setSubmitted(false)
                         setAgreed(false)
+                        setNewsletterAgreed(false)
                         setFormData({
                           name: '',
                           company: '',
@@ -469,35 +471,39 @@ export default function ContactUsPage() {
                       />
                     </div>
 
-                    <div className="flex items-start gap-2.5">
-                      <input
-                        id="contact-agree"
-                        type="checkbox"
-                        required
-                        checked={agreed}
-                        onChange={(e) => setAgreed(e.target.checked)}
-                        className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-brand-grey-border accent-brand-red focus:ring-2 focus:ring-brand-red"
-                      />
-                      <label
-                        htmlFor="contact-agree"
-                        className="cursor-pointer font-sans text-xs leading-relaxed text-brand-grey-dark sm:text-sm"
-                      >
-                        I have read and agree to the{' '}
-                        <a
-                          href="#privacy"
-                          className="font-semibold text-brand-red underline transition-colors hover:text-brand-red-dark"
+                    <div className="space-y-2.5">
+                      <div className="flex items-start gap-2.5">
+                        <input
+                          id="contact-agree"
+                          type="checkbox"
+                          required
+                          checked={agreed}
+                          onChange={(e) => setAgreed(e.target.checked)}
+                          className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-brand-grey-border accent-brand-red focus:ring-2 focus:ring-brand-red"
+                        />
+                        <label
+                          htmlFor="contact-agree"
+                          className="cursor-pointer font-sans text-xs leading-relaxed text-brand-grey-dark sm:text-sm"
                         >
-                          Privacy Policy
-                        </a>{' '}
-                        and{' '}
-                        <a
-                          href="#terms"
-                          className="font-semibold text-brand-red underline transition-colors hover:text-brand-red-dark"
+                          I consent to the processing of my personal data for the purpose of responding to my enquiry.
+                        </label>
+                      </div>
+
+                      <div className="flex items-start gap-2.5">
+                        <input
+                          id="contact-newsletter"
+                          type="checkbox"
+                          checked={newsletterAgreed}
+                          onChange={(e) => setNewsletterAgreed(e.target.checked)}
+                          className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-brand-grey-border accent-brand-red focus:ring-2 focus:ring-brand-red"
+                        />
+                        <label
+                          htmlFor="contact-newsletter"
+                          className="cursor-pointer font-sans text-xs leading-relaxed text-brand-grey-dark sm:text-sm"
                         >
-                          Terms &amp; Conditions
-                        </a>
-                        .
-                      </label>
+                          I agree to receive newsletters, promotional communications and company updates. (Optional)
+                        </label>
+                      </div>
                     </div>
 
                     <div className="pt-1">

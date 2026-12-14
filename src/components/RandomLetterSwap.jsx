@@ -13,6 +13,19 @@ export function RandomLetterSwap({
   const [isHovered, setIsHovered] = useState(false)
   const characters = label ? label.split('') : []
 
+  const randomOrder =
+    staggerFrom === 'random' && characters.length > 1
+      ? (() => {
+          const total = characters.length
+          const order = Array.from({ length: total }, (_, idx) => idx)
+          for (let i = total - 1; i > 0; i -= 1) {
+            const j = (i * 7 + 3) % (i + 1)
+            ;[order[i], order[j]] = [order[j], order[i]]
+          }
+          return order
+        })()
+      : null
+
   const getStaggerDelay = (index, total) => {
     if (staggerFrom === 'last') {
       return (total - 1 - index) * staggerDuration
@@ -22,8 +35,7 @@ export function RandomLetterSwap({
       return Math.abs(center - index) * staggerDuration
     }
     if (staggerFrom === 'random') {
-      const hash = (index * 7) % total
-      return hash * staggerDuration
+      return (randomOrder ? randomOrder[index] : index) * staggerDuration
     }
     return index * staggerDuration
   }

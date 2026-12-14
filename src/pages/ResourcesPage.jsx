@@ -177,7 +177,7 @@ export default function ResourcesPage() {
       {/* Hero Banner */}
       <PageHeader
         id="resources-hero"
-        backgroundImage="/home/Foil Liners and Sealed Glass Jar.png"
+        backgroundImage="/insights/heroback.png"
         backgroundAlt="Vora Seal Packaging resources, insights, and events"
         titleLine1="Resources & Insights"
         titleLine2="Blogs & Industry Events"
