@@ -168,13 +168,13 @@ export default function ClientLogosSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl -translate-y-2 text-center">
           <div data-client-tag className="inline-block">
-            <SectionTag>Our Clients</SectionTag>
+            <SectionTag>CLIENTS WE SERVE</SectionTag>
           </div>
           <h2
             data-client-heading
             className="mt-3 text-2xl font-extrabold tracking-tight text-brand-grey-dark sm:text-3xl"
           >
-            Trusted by Industry Leaders
+            Building Trust Across Industries
           </h2>
         </div>
 

@@ -166,7 +166,7 @@ export default function TestimonialsSection() {
           data-testimonial-heading
           className="text-center text-3xl font-extrabold tracking-tight text-white uppercase sm:text-4xl"
         >
-          Our Clients <span className="text-brand-red">Say</span>
+         WHAT OUR CUSTOMERS  <span className="text-brand-red">Say</span>
         </h2>
 
         {/* Carousel Body with Side Circular Arrows */}

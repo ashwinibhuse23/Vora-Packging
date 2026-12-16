@@ -71,7 +71,7 @@ export default function AboutSection() {
     <section
       ref={sectionRef}
       id="about"
-      className="relative isolate mt-6 flex min-h-[400px] w-full items-center overflow-hidden sm:mt-8 sm:min-h-[450px] lg:mt-10 lg:min-h-[500px]"
+      className="relative isolate mt-6 flex min-h-[430px] w-full items-center overflow-hidden bg-slate-950 sm:mt-8 sm:min-h-[470px] lg:mt-10 lg:min-h-[500px]"
     >
       {/* Full-Width Background Image */}
       <img
@@ -81,61 +81,59 @@ export default function AboutSection() {
         className="absolute inset-0 -z-20 h-full w-full object-cover object-left"
       />
 
-      {/* Gradient Overlay for Crisp White Typography */}
+      {/* Gradient Overlay for Crisp White Typography on Right */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-r from-black/10 via-slate-900/55 to-slate-950/75"
+        className="absolute inset-0 -z-10 bg-gradient-to-r from-black/5 via-slate-950/75 to-slate-950/95"
       />
 
       {/* Content Grid */}
       <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-16">
         {/* Left Spacer to keep facility visible */}
-        <div className="hidden lg:col-span-2 lg:block" />
+        <div className="hidden lg:col-span-5 lg:block" />
 
-        {/* Center Heading */}
-        <div className="lg:col-span-5 lg:-translate-y-30 lg:pl-41">
-          <h2 className="text-4xl font-extrabold tracking-tight text-brand-white uppercase sm:text-5xl lg:whitespace-nowrap lg:text-[2.55rem] lg:leading-[1.12]">
+        {/* Right Unified Content Block */}
+        <div className="lg:col-span-7 lg:pl-16 lg:pr-8 xl:pl-24 xl:pr-12">
+          {/* Heading */}
+          <h2 className="text-xl font-extrabold tracking-tight text-brand-white uppercase sm:text-2xl lg:whitespace-nowrap lg:text-[1.42rem] lg:leading-[1.15] xl:text-[1.68rem]">
             <span className="block overflow-hidden">
-              <span ref={line1Ref} className="inline-block">
-                Your Industry
+              <span ref={line1Ref} className="inline-block pl-4 sm:pl-6 lg:pl-5">
+                Your Industry&apos;s Trusted Partner 
               </span>
             </span>
-            <span className="block overflow-hidden">
-              <span
-                ref={line2Ref}
-                className="inline-block pl-4 sm:pl-1"
-              >
-                <span className="text-brand-red"> Seal of Trust</span>
+            <span className="mt-1 block overflow-hidden pl-4 sm:pl-6 lg:pl-6">
+              <span ref={line2Ref} className="inline-block text-brand-red">
+               In Closure Sealing Solutions
               </span>
             </span>
           </h2>
-        </div>
 
-        {/* Right Description + About Us CTA */}
-        <div
-          ref={rightColRef}
-          className="py-2 sm:py-3 lg:col-span-5 lg:border-l lg:border-brand-white/20 lg:pl-8"
-        >
-          <p className="text-sm leading-relaxed text-brand-grey-light/90 sm:text-base">
-            At Vora Packaging Pvt. Ltd., an{' '}
-            <span className="font-bold text-brand-white">ISO 22000:2018</span>{' '}
-            accredited company, we provide comprehensive closure sealing
-            solutions across industries including{' '}
-            <span className="font-bold text-brand-white">
-              Food, Pharmaceuticals, Cosmetics, Wine, Agrochemicals, and
-              Lubricants.
-            </span>{' '}
-            <span>
-              With advanced machine precision and cutting-edge technology, our
-              seals ensure tamper-proof security and product integrity for our
-              customers. From pharmaceutical vials to wine bottles, each seal
-              represents our unwavering commitment to reliability and quality
-              assurance.
-            </span>
-          </p>
+          {/* Description */}
+          <div ref={rightColRef} className="mt-5 pl-4 sm:pl-6 lg:pl-6">
+            <div className="border-l-2 border-brand-red/80 pl-5">
+              <p className="text-sm leading-relaxed text-brand-grey-light/90 sm:text-[15px]">
+                Established in 1990, Vora Packaging Pvt. Ltd. is a manufacturer
+                of high-performance closure sealing solutions under its brand{' '}
+                <span className="font-bold text-brand-white">VISEAL</span>. We
+                specialise in induction heat seal liners, EPE cap liners,
+                laminated liners and specialised sealing products for the{' '}
+                <span className="font-bold text-brand-white">
+                  Food &amp; Beverage, Dairy, Pharmaceutical, Cosmetics, Wine and
+                  Industrial
+                </span>{' '}
+                packaging sectors.
+              </p>
+              <p className="mt-3.5 text-sm leading-relaxed text-brand-grey-light/90 sm:text-[15px]">
+                With a focus on product integrity, packaging safety and
+                consistent sealing performance, we deliver solutions designed
+                for diverse packaging requirements across industries.
+              </p>
+            </div>
+          </div>
 
-          <div ref={ctaRef} className="mt-7">
-            <ArrowFillButton href="#about-us" variant="outline">
+          {/* Solid Red CTA */}
+          <div ref={ctaRef} className="mt-6 pl-4 sm:pl-6 lg:pl-8">
+            <ArrowFillButton href="#about-us" variant="solid">
               About Us
             </ArrowFillButton>
           </div>

@@ -4,11 +4,11 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const TOTAL_FRAMES = 240
+const TOTAL_FRAMES = 192
 
 const getFrameUrl = (index) => {
   const num = String(index + 1).padStart(3, '0')
-  return `/home/bottle-vid/ezgif-frame-${num}.jpg`
+  return `/home/bottle-vid/frame_${num}.jpg`
 }
 
 const stages = [
@@ -155,7 +155,7 @@ export default function BottleScrollSection() {
     <section
       ref={sectionRef}
       id="bottle-sequence"
-      className="relative h-[95vh] w-full overflow-hidden border-t border-brand-grey-border/70 bg-brand-white"
+      className="relative h-[96vh] w-full overflow-hidden border-t border-brand-grey-border/70 bg-brand-white"
     >
       {/* Full-Screen Frame Canvas */}
       <canvas

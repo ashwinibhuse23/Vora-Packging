@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import SectionTag from './SectionTag'
@@ -6,294 +6,238 @@ import SectionTag from './SectionTag'
 gsap.registerPlugin(ScrollTrigger)
 
 const industries = [
-  { name: 'Food & Beverages', image: '/home/food.png' },
-  { name: 'Agro Chemicals', image: '/home/agro.png' },
-  { name: 'Dairy', image: '/home/dairy.png' },
-  { name: 'Lubricant Oils', image: '/home/oil.png' },
-  { name: 'Edible Oil', image: '/home/edible.png' },
-  { name: 'Pharma', image: '/home/pharma.png' },
-  { name: 'Cosmetics', image: '/home/cosmatic.png' },
+  {
+    name: 'Food Industry',
+    image: '/home/food.png',
+    icon: (
+      <svg
+        className="h-4 w-4 shrink-0 text-brand-red"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+        <path d="M7 2v20" />
+        <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+      </svg>
+    ),
+  },
+  {
+    name: 'Dairy Industry',
+    image: '/home/dairy.png',
+    icon: (
+      <svg
+        className="h-4 w-4 shrink-0 text-brand-red"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M8 2h8" />
+        <path d="M9 2v2.789a4 4 0 0 1-.672 2.219l-.656.984A4 4 0 0 0 7 10.212V20a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9.789a4 4 0 0 0-.672-2.219l-.656-.984A4 4 0 0 1 15 4.788V2" />
+        <path d="M7 15a6.472 6.472 0 0 1 5 0 6.47 6.47 0 0 0 5 0" />
+      </svg>
+    ),
+  },
+  {
+    name: 'Lubricant Oil Industry',
+    image: '/home/oil.png',
+    icon: (
+      <svg
+        className="h-4 w-4 shrink-0 text-brand-red"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+        <path d="M10 14a2 2 0 0 0 2 2" />
+      </svg>
+    ),
+  },
+  {
+    name: 'Edible Oil Industry',
+    image: '/home/edible.png',
+    icon: (
+      <svg
+        className="h-4 w-4 shrink-0 text-brand-red"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+      </svg>
+    ),
+  },
+  {
+    name: 'Pharma Industry',
+    image: '/home/pharma.png',
+    icon: (
+      <svg
+        className="h-4 w-4 shrink-0 text-brand-red"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z" />
+        <path d="m8.5 8.5 7 7" />
+      </svg>
+    ),
+  },
+  {
+    name: 'Cosmetic Industry',
+    image: '/home/cosmatic.png',
+    icon: (
+      <svg
+        className="h-4 w-4 shrink-0 text-brand-red"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M5 10h14v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-9Z" />
+        <path d="M7 10V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3" />
+        <path d="M5 14h14" />
+      </svg>
+    ),
+  },
 ]
 
 export default function IndustriesSection() {
-  const [activeIndex, setActiveIndex] = useState(0)
-  const [isPaused, setIsPaused] = useState(false)
-
   const sectionRef = useRef(null)
-  const tagRef = useRef(null)
-  const headingRef = useRef(null)
-  const descRef = useRef(null)
+  const headerRef = useRef(null)
   const gridRef = useRef(null)
-  const waveTweenRef = useRef(null)
 
-  useEffect(() => {
-    if (isPaused) return
-    const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % industries.length)
-    }, 4200)
-    return () => window.clearInterval(timer)
-  }, [isPaused])
-
-  // Slow GSAP ScrollTrigger entrance + continuous slow levitation wave
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!sectionRef.current) return
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        defaults: { ease: 'power3.out' },
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 82%',
-          once: true,
-        },
-      })
-
-      tl.fromTo(
-        tagRef.current,
-        { x: -32, opacity: 0 },
-        { x: 0, opacity: 1, duration: 1.2 },
-      )
-        .fromTo(
-          headingRef.current,
-          { y: 22, scale: 1.04, opacity: 0 },
-          { y: 0, scale: 1, opacity: 1, duration: 1.4 },
-          '-=0.85',
-        )
-        .fromTo(
-          descRef.current,
-          { y: 18, opacity: 0 },
-          { y: 0, opacity: 1, duration: 1.2, ease: 'power2.out' },
-          '-=0.9',
-        )
-
-      if (gridRef.current) {
-        const cards = gridRef.current.querySelectorAll('[data-industry-card]')
-        const pods = gridRef.current.querySelectorAll('[data-industry-pod]')
-        const shadows = gridRef.current.querySelectorAll(
-          '[data-industry-shadow]',
-        )
-
-        tl.fromTo(
-          cards,
-          {
-            y: 60,
-            z: -120,
-            rotateX: 36,
-            rotateY: -20,
-            scale: 0.78,
-            opacity: 0,
-            transformPerspective: 1000,
-          },
+      if (headerRef.current) {
+        gsap.fromTo(
+          headerRef.current.children,
+          { y: 24, opacity: 0 },
           {
             y: 0,
-            z: 0,
-            rotateX: 0,
-            rotateY: 0,
+            opacity: 1,
+            duration: 0.9,
+            stagger: 0.12,
+            ease: 'power3.out',
+            force3D: true,
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top 82%',
+              once: true,
+            },
+          },
+        )
+      }
+
+      if (gridRef.current) {
+        gsap.fromTo(
+          gridRef.current.querySelectorAll('[data-industry-card]'),
+          { y: 36, scale: 0.96, opacity: 0 },
+          {
+            y: 0,
             scale: 1,
             opacity: 1,
-            duration: 1.45,
-            ease: 'expo.out',
-            transformPerspective: 1000,
-            stagger: {
-              each: 0.12,
-              from: 'center',
-              ease: 'power2.out',
+            duration: 0.95,
+            stagger: 0.12,
+            ease: 'power3.out',
+            force3D: true,
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: gridRef.current,
+              start: 'top 84%',
+              once: true,
             },
           },
-          '-=0.8',
         )
-
-        // Slow continuous 3D floating & gentle tilt wave across all pods
-        waveTweenRef.current = gsap.to(pods, {
-          y: -11,
-          rotateY: 8,
-          rotateX: 4,
-          duration: 2.8,
-          ease: 'sine.inOut',
-          transformPerspective: 900,
-          stagger: {
-            each: 0.35,
-            repeat: -1,
-            yoyo: true,
-          },
-        })
-
-        // Synced 3D floor shadow compression as pods float up
-        if (shadows.length) {
-          gsap.to(shadows, {
-            scale: 0.8,
-            opacity: 0.35,
-            duration: 2.8,
-            ease: 'sine.inOut',
-            stagger: {
-              each: 0.35,
-              repeat: -1,
-              yoyo: true,
-            },
-          })
-        }
       }
     }, sectionRef)
 
     return () => ctx.revert()
   }, [])
 
-  // Pause/resume wave smoothly on hover
-  useEffect(() => {
-    if (!waveTweenRef.current) return
-    if (isPaused) {
-      waveTweenRef.current.pause()
-    } else {
-      waveTweenRef.current.resume()
-    }
-  }, [isPaused])
-
-  const handleCardMove = (e) => {
-    const pod = e.currentTarget.querySelector('[data-industry-pod]')
-    if (!pod) return
-    const rect = e.currentTarget.getBoundingClientRect()
-    const x = (e.clientX - rect.left) / rect.width - 0.5
-    const y = (e.clientY - rect.top) / rect.height - 0.5
-
-    gsap.to(pod, {
-      rotateY: x * 28,
-      rotateX: -y * 22,
-      z: 24,
-      duration: 0.5,
-      ease: 'power2.out',
-      transformPerspective: 900,
-    })
-  }
-
-  const handleCardLeave = (e) => {
-    const pod = e.currentTarget.querySelector('[data-industry-pod]')
-    if (!pod) return
-    gsap.to(pod, {
-      rotateY: 0,
-      rotateX: 0,
-      z: 0,
-      duration: 0.75,
-      ease: 'power3.out',
-      transformPerspective: 900,
-    })
-  }
-
   return (
     <section
       ref={sectionRef}
       id="industries"
-      className="relative overflow-hidden border-t border-brand-grey-border/70 bg-brand-white pt-12 pb-12 sm:pt-16 sm:pb-14"
+      className="relative overflow-hidden border-t border-brand-grey-border/70 bg-gradient-to-b from-brand-grey-light/50 via-brand-white to-brand-grey-light/60 py-10 sm:py-12 lg:py-14"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="mx-auto max-w-3xl text-center">
-          <div ref={tagRef} className="inline-block">
+        <div ref={headerRef} className="mx-auto max-w-3xl text-center">
+          <div>
             <SectionTag>Industries We Serve</SectionTag>
           </div>
-          <h2
-            ref={headingRef}
-            className="mt-3 text-3xl font-extrabold tracking-tight text-brand-grey-dark uppercase sm:text-4xl"
-          >
-            Closure Solutions
-            <span className="text-brand-red"> for Every Sector</span>
+
+          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-brand-grey-dark uppercase sm:text-4xl">
+            Closure Solutions{' '}
+            <span className="text-brand-red">For Every Sector</span>
           </h2>
-          <p
-            ref={descRef}
-            className="mt-3 text-sm leading-relaxed text-brand-grey sm:text-base"
-          >
+
+          <p className="mt-3 text-sm leading-relaxed text-brand-grey sm:text-base">
             Engineered induction seals and tamper-evident closures tailored to
-            protect freshness, safety, and brand integrity.
+            protect freshness, safety, and brand integrity across a wide range
+            of industries.
           </p>
+
+         
         </div>
 
-        {/* Interactive 3D Spotlight Grid */}
+        {/* 3x2 Industry Cards Grid */}
         <div
           ref={gridRef}
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-          className="group/grid mt-8 grid grid-cols-2 gap-x-6 gap-y-8 [perspective:1200px] [transform-style:preserve-3d] sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 lg:gap-x-4"
+          className="mx-auto mt-8 grid max-w-6xl gap-x-5 gap-y-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-6"
         >
-          {industries.map((item, index) => {
-            const isActive = index === activeIndex
-            return (
-              <a
-                key={item.name}
-                data-industry-card
-                href={`#${item.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
-                onMouseEnter={() => setActiveIndex(index)}
-                onMouseMove={handleCardMove}
-                onMouseLeave={handleCardLeave}
-                onFocus={() => setActiveIndex(index)}
-                className={`group relative flex flex-col items-center rounded-2xl p-2 [perspective:900px] [transform-style:preserve-3d] transition-opacity duration-700 ease-out focus:outline-none ${
-                  isActive
-                    ? 'opacity-100'
-                    : 'opacity-80 group-hover/grid:opacity-60 hover:!opacity-100'
-                }`}
-              >
-                {/* Soft 3D Radial Aura behind active pod */}
-                <span
-                  aria-hidden="true"
-                  className={`pointer-events-none absolute top-4 h-28 w-28 rounded-full bg-brand-red/15 blur-xl transition-all duration-700 ${
-                    isActive
-                      ? 'scale-125 opacity-100'
-                      : 'scale-75 opacity-0 group-hover:scale-110 group-hover:opacity-80'
-                  }`}
+          {industries.map((item) => (
+            <a
+              key={item.name}
+              data-industry-card
+              href="#industries"
+              className="group relative flex flex-col rounded-2xl bg-white p-1.5 pb-3 shadow-[0_12px_32px_rgba(15,23,42,0.08)] ring-1 ring-brand-grey-border/75 transition-all duration-300 hover:-translate-y-1.5 hover:ring-brand-red/40 hover:shadow-[0_20px_42px_rgba(214,40,45,0.12)] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+            >
+              {/* Photo Frame */}
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-brand-grey-light">
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                 />
+              </div>
 
-                {/* 3D Tilted Pedestal Ring */}
-                <span
-                  aria-hidden="true"
-                  className={`pointer-events-none absolute top-28 h-20 w-28 rounded-full border-2 border-brand-red/30 bg-gradient-to-b from-brand-red/10 to-transparent [transform:rotateX(72deg)] transition-all duration-700 ${
-                    isActive
-                      ? 'scale-110 opacity-100'
-                      : 'scale-90 opacity-0 group-hover:scale-105 group-hover:opacity-80'
-                  }`}
-                />
-
-                {/* Industry Image with 3D Levitation, Depth & Tilt */}
-                <div
-                  data-industry-pod
-                  className="relative z-10 flex h-36 w-36 transform-gpu items-center justify-center [transform-style:preserve-3d] sm:h-40 sm:w-40"
-                >
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    className={`max-h-full max-w-full object-contain mix-blend-multiply drop-shadow-[0_14px_18px_rgba(15,23,42,0.16)] transition-transform duration-700 ease-out ${
-                      isActive
-                        ? '-translate-y-2.5 scale-110 [transform:translateZ(36px)]'
-                        : 'group-hover:-translate-y-2 group-hover:scale-105 group-hover:[transform:translateZ(28px)]'
-                    }`}
-                  />
-                </div>
-
-                {/* Grounded 3D Shadow */}
-                <span
-                  data-industry-shadow
-                  aria-hidden="true"
-                  className="pointer-events-none -mt-3 mb-2 h-2.5 w-24 rounded-full bg-slate-900/15 blur-sm"
-                />
-
-                {/* Industry Title + Animated Underline */}
-                <h3
-                  className={`mt-1 text-center text-sm font-bold leading-snug transition-all duration-500 sm:text-base ${
-                    isActive
-                      ? 'text-brand-red [transform:translateZ(18px)]'
-                      : 'text-brand-grey-dark group-hover:text-brand-red group-hover:[transform:translateZ(14px)]'
-                  }`}
-                >
+              {/* Overlapping Label Pill */}
+              <div className="relative z-10 mx-auto -mt-5 mb-2 inline-flex w-fit max-w-[84%] items-center justify-center gap-2 overflow-hidden rounded-full border border-brand-grey-border/80 bg-white px-4 py-1.5 shadow-[0_8px_22px_rgba(15,23,42,0.12)] transition-all duration-300 group-hover:border-brand-red group-hover:bg-brand-red group-hover:shadow-[0_10px_24px_rgba(214,40,45,0.28)] [&_svg]:transition-colors [&_svg]:duration-300 group-hover:[&_svg]:text-white">
+                {item.icon}
+                <h3 className="font-display text-xs font-bold tracking-tight text-brand-grey-dark transition-colors duration-300 group-hover:text-white sm:text-sm">
                   {item.name}
                 </h3>
-                <span
-                  aria-hidden="true"
-                  className={`mt-1.5 h-0.5 rounded-full bg-brand-red transition-all duration-700 ${
-                    isActive
-                      ? 'w-10 opacity-100'
-                      : 'w-0 opacity-0 group-hover:w-8 group-hover:opacity-70'
-                  }`}
-                />
-              </a>
-            )
-          })}
+              </div>
+            </a>
+          ))}
         </div>
       </div>
     </section>

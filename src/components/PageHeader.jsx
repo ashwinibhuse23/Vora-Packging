@@ -6,11 +6,11 @@ export default function PageHeader({
   id = 'home',
   backgroundImage,
   backgroundAlt = '',
-  titleLine1 = 'Your Reliable Partner in',
-  titleLine2 = 'Bottle Seal Solutions',
-  subtitle = 'Reliable closure solutions for food, pharma, personal care and more.',
-  ctaLabel = 'Explore Industries',
-  ctaHref = '#industries',
+  titleLine1 = 'COMPLETE CLOSURE SEALING SOLUTIONS',
+  titleLine2 = 'ACROSS PACKAGING INDUSTRIES',
+  subtitle = 'Advanced sealing solutions for food, dairy, beverages, pharmaceuticals, personal care and other packaging applications.',
+  ctaLabel = 'Explore Our Product Range',
+  ctaHref = '#products',
 }) {
   const sectionRef = useRef(null)
   const mediaRef = useRef(null)
@@ -106,8 +106,8 @@ export default function PageHeader({
       />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-        <div className="max-w-2xl lg:max-w-3xl">
-          <h1 className="text-3xl font-extrabold tracking-tight text-brand-white uppercase sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
+        <div className="max-w-4xl lg:max-w-5xl">
+          <h1 className="text-2xl font-extrabold tracking-tight text-brand-white uppercase sm:text-3xl lg:text-[2.25rem] lg:leading-[1.15] xl:text-[2.45rem]">
             <span className="block overflow-hidden">
               <span ref={line1Ref} className="inline-block">
                 {titleLine1}

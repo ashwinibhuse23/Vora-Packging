@@ -6,64 +6,39 @@ gsap.registerPlugin(ScrollTrigger)
 
 const attainments = [
   {
+    number: '01',
+    title: 'Pioneering EPE Cap Seals',
     icon: 'layers',
     image: '/home/certification/poll.png',
-    text: (
-      <>
-        Introduced Expanded{' '}
-        <strong className="font-bold text-white">Polyethylene (EPE)</strong> Cap
-        seals, replacing PVC Cork Liners with Chemical Foaming Technology
-      </>
-    ),
+    text: 'Introduced Expanded Polyethylene (EPE) cap seals using chemical foaming technology as an alternative to conventional PVC cork liners.',
   },
   {
+    number: '02',
+    title: 'India Star Merit Award',
     icon: 'trophy',
     image: '/home/certification/trophy.png',
-    text: (
-      <>
-        Recognized with the{' '}
-        <strong className="font-bold text-white">
-          India Star Merit Award
-        </strong>{' '}
-        for Innovative Packaging by the Indian Institute of Packaging, Mumbai
-      </>
-    ),
+    text: 'Recognised with the India Star Merit Award for Innovative Packaging by the Indian Institute of Packaging, Mumbai.',
   },
   {
+    number: '03',
+    title: 'Quality Accreditation',
     icon: 'badge',
     image: '/home/certification/laurel.png',
-    textClassName: 'text-[16.5px]',
-    text: (
-      <>
-        Received{' '}
-        <strong className="font-bold text-white">ISO 9000-2008</strong> quality
-        accreditation for our products
-      </>
-    ),
+    text: 'Received ISO 9000:2008 quality accreditation for our products.',
   },
   {
+    number: '04',
+    title: 'First in India: Easy Squeeze Tubes',
     icon: 'tube',
     image: '/home/certification/tubes.png',
-    textClassName: 'text-[16.5px]',
-    text: (
-      <>
-        Diversified into manufacturing{' '}
-        <strong className="font-bold text-white">Easy Squeeze Tubes</strong> for
-        cosmetics, First in India
-      </>
-    ),
+    text: 'Diversified into the manufacturing of Easy Squeeze Tubes for the cosmetics industry, pioneering this product category in India.',
   },
   {
+    number: '05',
+    title: 'UNESCO Recognition & Support',
     icon: 'sprout',
     image: '/home/certification/leaf.png',
-    text: (
-      <>
-        Awarded{' '}
-        <strong className="font-bold text-white">USD124,000 aid</strong> from{' '}
-        <strong className="font-bold text-white">UNESCO</strong> for
-        transitioning from Freon gas foaming to CO2 gas foaming technology
-      </>
-    ),
+    text: 'Received USD 124,000 in UNESCO assistance for transitioning from Freon-based gas foaming to CO₂-based gas foaming technology.',
   },
 ]
 
@@ -278,8 +253,12 @@ export default function AttainmentsSection() {
         {/* Heading */}
         <div ref={headingRef} className="mb-7 sm:mb-9">
           <h2 className="text-3xl font-extrabold tracking-tight text-white uppercase sm:text-4xl">
-            Attainments
+            Milestones &amp;{' '}
+            <span className="text-brand-red">Achievements</span>
           </h2>
+          <p className="mt-2 text-sm italic text-slate-300/90 sm:text-base">
+            A Legacy of Innovation, Progress &amp; Industry Leadership
+          </p>
         </div>
 
         {/* 5 Dark Glass Cards Row */}
@@ -289,9 +268,9 @@ export default function AttainmentsSection() {
         >
           {attainments.map((item, index) => (
             <div
-              key={index}
+              key={item.number}
               data-attainment-card
-              className="group relative flex min-h-[280px] flex-col items-center justify-start overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-b from-slate-800/55 via-slate-900/75 to-slate-950/90 px-4 pt-7 pb-8 text-center shadow-[0_14px_32px_rgba(0,0,0,0.55)] backdrop-blur-md transition-all duration-500 hover:-translate-y-1.5 hover:border-white/25"
+              className="group relative flex min-h-[300px] flex-col items-center justify-start overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-b from-slate-800/55 via-slate-900/75 to-slate-950/90 px-4 pt-7 pb-8 text-center shadow-[0_14px_32px_rgba(0,0,0,0.55)] backdrop-blur-md transition-all duration-500 hover:-translate-y-1.5 hover:border-white/25"
             >
               {/* Subtle Background Image */}
               <img
@@ -330,14 +309,13 @@ export default function AttainmentsSection() {
                 data-attainment-content
                 className="relative z-10 flex flex-col items-center"
               >
-                <div className="mb-4 transition-transform duration-300 group-hover:scale-110">
+                <div className="mb-3.5 transition-transform duration-300 group-hover:scale-110">
                   <AttainmentIcon type={item.icon} />
                 </div>
-                <p
-                  className={`leading-[1.48] font-normal text-slate-200 ${
-                    item.textClassName ?? 'text-[15.5px]'
-                  }`}
-                >
+                <h3 className="mb-2 text-[14.5px] leading-snug font-bold text-white">
+                  {item.title}
+                </h3>
+                <p className="text-[13.5px] leading-[1.52] font-normal text-slate-300">
                   {item.text}
                 </p>
               </div>

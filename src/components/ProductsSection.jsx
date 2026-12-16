@@ -52,6 +52,36 @@ const products = [
       'Custom-slit widths, thicknesses & brand-printed finishes for high-speed lines',
     ],
   },
+  {
+    id: 'specialised-sealing-solutions',
+    title: 'Specialised Sealing Solutions',
+    titleLight: 'Specialised',
+    titleBold: 'Sealing Solutions',
+    subtitle: 'Vented & Custom Engineered',
+    description:
+      'Application-specific vented wads, tear-tab induction seals, and chemical-resistant closures engineered for agrochemicals, lubricants, and volatile formulations.',
+    image: '/home/Foil Sealing Solutions Showcase.png',
+    features: [
+      'Breathable vented liners preventing container paneling and bloating',
+      'High-barrier solvent and chemical-resistant foil constructions',
+      'Custom-printed tamper-evident & anti-counterfeit sealing grades',
+    ],
+  },
+  {
+    id: 'additional-product-applications',
+    title: 'Additional Product Applications',
+    titleLight: 'Additional Product',
+    titleBold: 'Applications',
+    subtitle: 'Cross-Industry Closure Systems',
+    description:
+      'Versatile die-cut wads, glass-jar foil seals, and specialty polymer liners tailored for dairy, nutraceuticals, wine, cosmetics, and industrial packaging.',
+    image: '/home/Foil Seal Packaging Showcase.png',
+    features: [
+      'Precision die-cut wads and custom roll-stock for high-speed lines',
+      'Glass, PET, HDPE, PP, and PVC container neck compatibility',
+      'ISO 22000:2018 & US FDA DMF compliant food and pharma grades',
+    ],
+  },
 ]
 
 function VoraMark({ className = 'h-7 w-7' }) {
@@ -158,24 +188,6 @@ export default function ProductsSection() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     if (!panelsRef.current) return
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '[data-product-feature="active"]',
-        { y: 20, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1.05,
-          stagger: 0.24,
-          delay: 0.22,
-          ease: 'power3.out',
-          overwrite: 'auto',
-        },
-      )
-    }, panelsRef)
-
-    return () => ctx.revert()
   }, [activeIndex])
 
   return (
@@ -247,7 +259,7 @@ export default function ProductsSection() {
                 aria-label={`${product.title} — ${product.subtitle}`}
                 className={`group/panel relative flex cursor-pointer flex-col justify-end overflow-hidden border-b border-brand-grey-border/70 transition-[flex-grow,min-height,background-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-red lg:border-r lg:border-b-0 lg:last:border-r-0 ${
                   isActive
-                    ? 'min-h-[340px] bg-slate-50 lg:min-h-0 lg:flex-[1.55]'
+                    ? 'min-h-[340px] bg-slate-50 lg:min-h-0 lg:flex-[2.3]'
                     : 'min-h-[210px] bg-gradient-to-b from-neutral-200 via-neutral-100 to-neutral-300 lg:min-h-0 lg:flex-1'
                 }`}
               >
@@ -273,13 +285,13 @@ export default function ProductsSection() {
                 {/* Active Panel: Clean White Editorial Content (Always Mounted for Slow, Staggered Glide) */}
                 <div
                   aria-hidden={!isActive}
-                  className={`relative z-10 flex h-full flex-col justify-center pl-8 pr-6 py-8 transition-opacity sm:pl-14 sm:pr-10 lg:absolute lg:inset-0 lg:pl-16 lg:pr-10 ${
+                  className={`relative z-10 flex h-full flex-col justify-center pl-8 pr-6 py-8 transition-opacity sm:pl-14 sm:pr-10 lg:absolute lg:inset-0 lg:pl-12 lg:pr-8 ${
                     isActive
                       ? 'opacity-100 duration-500'
                       : 'pointer-events-none hidden opacity-0 duration-200 lg:flex'
                   }`}
                 >
-                  <div className="w-full max-w-full lg:w-[440px] xl:w-[500px]">
+                  <div className="w-full max-w-full lg:w-[380px] xl:w-[450px]">
                     {/* Brand Mark + Two-Tone Heading */}
                     <div
                       className={`flex items-center gap-3 transition-[opacity,transform] ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -312,27 +324,6 @@ export default function ProductsSection() {
                         {product.description}
                       </p>
 
-                      {/* Concise Feature Points */}
-                      <ul className="mt-5 space-y-3">
-                        {product.features.map((feature) => (
-                          <li
-                            key={feature}
-                            data-product-feature={
-                              isActive ? 'active' : 'inactive'
-                            }
-                            className={`flex items-start gap-2.5 font-sans text-xs leading-snug font-medium text-brand-grey-dark sm:text-sm ${
-                              isActive ? 'opacity-100' : 'opacity-0'
-                            }`}
-                          >
-                            <span
-                              aria-hidden="true"
-                              className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-red"
-                            />
-                            <span>{feature}</span>
-                          </li>
-                        ))}
-                      </ul>
-
                       {/* Read More Button */}
                       <div
                         className={`mt-7 transition-[opacity,transform] ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -352,16 +343,21 @@ export default function ProductsSection() {
                 {/* Inactive Panel: Bottom Horizontal White Title (Always Mounted for Smooth Cross-Fade) */}
                 <div
                   aria-hidden={isActive}
-                  className={`relative z-10 flex items-end justify-between px-6 pb-6 pt-16 transition-[opacity,transform] duration-300 ease-out sm:px-8 lg:absolute lg:inset-x-0 lg:bottom-0 ${
+                  className={`relative z-10 flex flex-col justify-end px-4 pb-5 pt-16 transition-[opacity,transform] duration-300 ease-out sm:px-5 lg:absolute lg:inset-x-0 lg:bottom-0 ${
                     isActive
                       ? 'pointer-events-none hidden translate-y-2 opacity-0 lg:flex'
                       : 'translate-y-0 opacity-100'
                   }`}
                 >
-                  <h3 className="text-sm font-bold tracking-wide text-white drop-shadow-sm sm:text-base">
-                    {product.title}
+                  <h3 className="text-sm font-bold leading-snug tracking-tight text-white drop-shadow-sm lg:text-[13px] xl:text-[15px]">
+                    <span className="block whitespace-nowrap">
+                      {product.titleLight}
+                    </span>
+                    <span className="block whitespace-nowrap">
+                      {product.titleBold}
+                    </span>
                   </h3>
-                  <span className="text-xs font-semibold tracking-wider text-white/80 uppercase opacity-0 transition-opacity duration-300 group-hover/panel:opacity-100">
+                  <span className="mt-1 text-[11px] font-semibold tracking-wider text-white/80 uppercase opacity-0 transition-opacity duration-300 group-hover/panel:opacity-100">
                     View &rarr;
                   </span>
                 </div>
