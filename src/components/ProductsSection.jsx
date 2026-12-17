@@ -228,13 +228,7 @@ export default function ProductsSection() {
               Engineered <span className="text-brand-red">Sealing Liners</span>
             </h2>
           </div>
-          <p
-            data-products-intro
-            className="max-w-md text-sm leading-relaxed text-brand-grey"
-          >
-            Hover or select any product category to preview its sealing
-            performance, construction, and applications.
-          </p>
+      
         </div>
       </div>
 
